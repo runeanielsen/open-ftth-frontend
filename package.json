@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "overrides": {
-    "typescript": "^5.8.3"
-  },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
@@ -61,6 +58,7 @@
     "globals": "^17.13.0",
     "prettier": "3.9.10",
     "sass": "^1.106.1",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.5"
   },
