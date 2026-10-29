@@ -1,0 +1,4 @@
+# Static assets and runtime config served as-is
+public
+
+package-lock.json

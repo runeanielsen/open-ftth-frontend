@@ -33,7 +33,7 @@ type EquipmentSelectorRow = {
 
 function terminalEquipmentToTerminalEquipment(
   from: ConnectivityFace,
-  to: ConnectivityFace
+  to: ConnectivityFace,
 ): boolean {
   return (
     from.equipmentKind === "TERMINAL_EQUIPMENT" &&
@@ -43,7 +43,7 @@ function terminalEquipmentToTerminalEquipment(
 
 function spanEquipmentToTerminalEquipment(
   from: ConnectivityFace,
-  to: ConnectivityFace
+  to: ConnectivityFace,
 ): boolean {
   return (
     (from.equipmentKind === "SPAN_EQUIPMENT" &&
@@ -55,7 +55,7 @@ function spanEquipmentToTerminalEquipment(
 
 function createRows(
   from: ConnectivityFaceConnection[],
-  to: ConnectivityFaceConnection[]
+  to: ConnectivityFaceConnection[],
 ): EquipmentSelectorRow[] {
   return from.map<EquipmentSelectorRow>((x, i) => {
     return {
@@ -80,12 +80,12 @@ function createNumberOptions(count: number): SelectOption[] {
   return Array.from({ length: count }, (_, k) => k + 1).map<SelectOption>(
     (x) => {
       return { text: x.toString(), value: x, key: x };
-    }
+    },
   );
 }
 
 function createConnectivityFaceSelectOptions(
-  connecitivyFaces: ConnectivityFace[]
+  connecitivyFaces: ConnectivityFace[],
 ): SelectOption[] {
   return connecitivyFaces.map<SelectOption>((x) => {
     const id = getCombinedEquipmentId(x);
@@ -98,7 +98,7 @@ function createConnectivityFaceSelectOptions(
 }
 
 function createConnectivityFaceConnectionSelectOptions(
-  x: ConnectivityFaceConnection[]
+  x: ConnectivityFaceConnection[],
 ): SelectOption[] {
   return x.map<SelectOption>((y) => {
     return {
@@ -152,7 +152,7 @@ function getAvailableConnections(
   fromId: string,
   toId: string,
   count: number,
-  jumps: number
+  jumps: number,
 ): { from: ConnectivityFaceConnection[]; to: ConnectivityFaceConnection[] } {
   const fromIndex = from.findIndex((x) => x.terminalOrSegmentId === fromId);
   const toIndex = to.findIndex((x) => x.terminalOrSegmentId === toId);
@@ -181,7 +181,7 @@ function findAvailableCountFaceConnections(
   from: ConnectivityFaceConnection[],
   to: ConnectivityFaceConnection[],
   fromId: string,
-  toId: string
+  toId: string,
 ): number {
   const fromIndex = from.findIndex((x) => x.terminalOrSegmentId === fromId);
   const toIndex = to.findIndex((x) => x.terminalOrSegmentId === toId);
@@ -195,7 +195,7 @@ function findAvailableCountFaceConnections(
 
 function findAvailableJumps(
   maxFromEquipmentCount: number,
-  numberToConnect: number
+  numberToConnect: number,
 ) {
   if (!maxFromEquipmentCount || !numberToConnect) return 1;
   if (numberToConnect === 1) return 1;
@@ -296,7 +296,7 @@ function FiberConnectionEditor({
     if (!fromEquipmentId || connectivityFaces?.length === 0) return;
 
     const connecitivyFace = connectivityFaces.find(
-      (x) => getCombinedEquipmentId(x) === fromEquipmentId
+      (x) => getCombinedEquipmentId(x) === fromEquipmentId,
     );
 
     if (!connecitivyFace) throw Error("Could not find connectivity face.");
@@ -312,7 +312,7 @@ function FiberConnectionEditor({
         setFromConnectivityFaceConnections(faceConnections);
       } else {
         throw Error(
-          `Could not load face connections on id '${fromEquipmentId}'`
+          `Could not load face connections on id '${fromEquipmentId}'`,
         );
       }
     });
@@ -328,7 +328,7 @@ function FiberConnectionEditor({
     if (!toEquipmentId || connectivityFaces?.length === 0) return;
 
     const connecitivyFace = connectivityFaces.find(
-      (x) => getCombinedEquipmentId(x) === toEquipmentId
+      (x) => getCombinedEquipmentId(x) === toEquipmentId,
     );
 
     if (!connecitivyFace) throw Error("Could not find connectivity face.");
@@ -357,7 +357,7 @@ function FiberConnectionEditor({
   const fromConnectivityFaceOptions = useMemo<SelectOption[]>(() => {
     const defaultOption = { text: t("CHOOSE"), value: "", key: "0" };
     const toEquipment = connectivityFaces.find(
-      (x) => getCombinedEquipmentId(x) === toEquipmentId
+      (x) => getCombinedEquipmentId(x) === toEquipmentId,
     );
 
     if (toEquipment && toEquipment.equipmentKind === "TERMINAL_EQUIPMENT") {
@@ -370,8 +370,8 @@ function FiberConnectionEditor({
         defaultOption,
         ...createConnectivityFaceSelectOptions(
           connectivityFaces.filter(
-            (x) => x.equipmentKind === "TERMINAL_EQUIPMENT"
-          )
+            (x) => x.equipmentKind === "TERMINAL_EQUIPMENT",
+          ),
         ),
       ];
     }
@@ -380,7 +380,7 @@ function FiberConnectionEditor({
   const toConnectivityFaceOptions = useMemo<SelectOption[]>(() => {
     const defaultOption = { text: t("CHOOSE"), value: "", key: "0" };
     const fromEquipment = connectivityFaces.find(
-      (x) => getCombinedEquipmentId(x) === fromEquipmentId
+      (x) => getCombinedEquipmentId(x) === fromEquipmentId,
     );
 
     if (fromEquipment && fromEquipment.equipmentKind === "TERMINAL_EQUIPMENT") {
@@ -393,8 +393,8 @@ function FiberConnectionEditor({
         defaultOption,
         ...createConnectivityFaceSelectOptions(
           connectivityFaces.filter(
-            (x) => x.equipmentKind === "TERMINAL_EQUIPMENT"
-          )
+            (x) => x.equipmentKind === "TERMINAL_EQUIPMENT",
+          ),
         ),
       ];
     }
@@ -407,7 +407,7 @@ function FiberConnectionEditor({
     )
       return;
     const found = fromConnectivityFaceOptions.find(
-      (x) => x.value === fromEquipmentId
+      (x) => x.value === fromEquipmentId,
     );
     if (!found) {
       setFromEquipmentId("");
@@ -428,7 +428,7 @@ function FiberConnectionEditor({
     )
       return;
     const found = toConnectivityFaceOptions.find(
-      (x) => x.value === toEquipmentId
+      (x) => x.value === toEquipmentId,
     );
     if (!found) {
       setToEquipmentId("");
@@ -447,7 +447,7 @@ function FiberConnectionEditor({
       return [
         { text: t("CHOOSE"), value: "", key: "0" },
         ...createConnectivityFaceConnectionSelectOptions(
-          fromConnectivityFaceConnections
+          fromConnectivityFaceConnections,
         ),
       ];
     } else {
@@ -460,7 +460,7 @@ function FiberConnectionEditor({
       return [
         { text: t("CHOOSE"), value: "", key: "0" },
         ...createConnectivityFaceConnectionSelectOptions(
-          toConnectivityFaceConnections
+          toConnectivityFaceConnections,
         ),
       ];
     } else {
@@ -481,7 +481,7 @@ function FiberConnectionEditor({
       fromConnectivityFaceConnections,
       toConnectivityFaceConnections,
       fromPositionId,
-      toPositionId
+      toPositionId,
     );
   }, [
     fromConnectivityFaceConnections,
@@ -493,7 +493,7 @@ function FiberConnectionEditor({
   const maxAvailableJumps = useMemo(() => {
     return findAvailableJumps(
       fromConnectivityFaceConnections.length,
-      numberOfConnections
+      numberOfConnections,
     );
   }, [numberOfConnections, fromConnectivityFaceConnections]);
 
@@ -516,7 +516,7 @@ function FiberConnectionEditor({
       fromPositionId,
       toPositionId,
       numberOfConnections,
-      jumps
+      jumps,
     );
 
     return createRows(available.from, available.to);
@@ -620,8 +620,8 @@ function FiberConnectionEditor({
             toast.error(
               t(
                 response.data?.spanEquipment.connectToTerminalEquipment
-                  .errorCode ?? "ERROR"
-              )
+                  .errorCode ?? "ERROR",
+              ),
             );
           }
         })
@@ -662,7 +662,7 @@ function FiberConnectionEditor({
 
   const canExecuteConnectToTerminal = (): boolean => {
     const notConnectedRows = connectionRows.filter(
-      (x) => !x.from.isConnected && !x.to.isConnected && x.from.id !== x.to.id
+      (x) => !x.from.isConnected && !x.to.isConnected && x.from.id !== x.to.id,
     ).length;
     return notConnectedRows === numberOfConnections;
   };

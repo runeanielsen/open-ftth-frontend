@@ -29,7 +29,7 @@ function connectionTypeOptions(t: TFunction<"translation">): SelectOption[] {
 }
 
 function spanEquipmentSpecificationToOption(
-  spanEquipmentSpecification: SpanEquipmentSpecification
+  spanEquipmentSpecification: SpanEquipmentSpecification,
 ): SelectOption {
   return {
     text: spanEquipmentSpecification.name,
@@ -40,7 +40,7 @@ function spanEquipmentSpecificationToOption(
 
 function nearestNeighborNodeToOption(
   neighborNode: NeighborNode,
-  t: TFunction<"translation">
+  t: TFunction<"translation">,
 ): SelectOption {
   return {
     text: `${
@@ -53,7 +53,7 @@ function nearestNeighborNodeToOption(
 
 function accessAddressToOption(
   nearestAccessAddress: NearestAccessAddress,
-  t: TFunction<"translation">
+  t: TFunction<"translation">,
 ): SelectOption {
   return {
     text: `${nearestAccessAddress.accessAddress.roadName} ${
@@ -109,7 +109,7 @@ function EstablishCustomerConnection({
         sourceRouteNodeId: routeNodeId,
       },
       pause: !routeNodeId || !load,
-    }
+    },
   );
 
   const [spanEquipmentSpecificationsResponse] =
@@ -172,7 +172,7 @@ function EstablishCustomerConnection({
       nearestAccessAddressesResponse.data?.addressService.nearestAccessAddresses
         .find((x) => x.accessAddress.id === selectedAccessAddress)
         ?.accessAddress.unitAddresses.sort((x, y) =>
-          x.externalId > y.externalId ? 1 : -1
+          x.externalId > y.externalId ? 1 : -1,
         )
         .map(unitAddressToOption) ?? [];
 
@@ -194,7 +194,7 @@ function EstablishCustomerConnection({
 
     const connectionPoint =
       nearestNeighborNodesResponse.data?.routeNetwork.nearestNeighborNodes.find(
-        (x) => x.id === selectedConnectionPoint
+        (x) => x.id === selectedConnectionPoint,
       );
     if (connectionPoint) {
       setTrace({
@@ -236,7 +236,7 @@ function EstablishCustomerConnection({
   const perform = async () => {
     const segmentIds =
       nearestNeighborNodesResponse.data?.routeNetwork.nearestNeighborNodes.find(
-        (x) => x.id === selectedConnectionPoint
+        (x) => x.id === selectedConnectionPoint,
       )?.routeNetworkSegmentIds;
 
     if (!segmentIds) throw new Error("Error no segment ids could be found.");
@@ -255,7 +255,7 @@ function EstablishCustomerConnection({
     const response = await client
       .mutation<PlaceSpanEquipmentResponse>(
         PLACE_SPAN_EQUIPMENT_IN_ROUTE_NETWORK_MUTATION,
-        params
+        params,
       )
       .toPromise();
 
@@ -266,7 +266,7 @@ function EstablishCustomerConnection({
     } else {
       toast.error(
         response.data?.spanEquipment.placeSpanEquipmentInRouteNetwork
-          .errorMesssage
+          .errorMesssage,
       );
     }
   };

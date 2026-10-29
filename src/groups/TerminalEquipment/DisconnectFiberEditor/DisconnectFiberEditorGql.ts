@@ -2,24 +2,24 @@ import { Client } from "urql";
 
 export const disconnectSpanEquipmentFromTerminalViewQuery = (
   client: Client,
-  queryParams: DisconnectSpanEquipmentFromTerminalQueryViewParams
+  queryParams: DisconnectSpanEquipmentFromTerminalQueryViewParams,
 ) => {
   return client
     .query<DisconnectSpanEquipmentFromTerminalViewResponse>(
       DISCONNECT_SPAN_EQUIPMENT_FROM_TERMINAL_VIEW,
-      queryParams
+      queryParams,
     )
     .toPromise();
 };
 
 export const disconnectFromTerminalEquipment = (
   client: Client,
-  mutationParams: DisconnectFromTerminalEquipmentParams
+  mutationParams: DisconnectFromTerminalEquipmentParams,
 ) => {
   return client
     .mutation<DisconnectFromTerminalEquipmentMutationResponse>(
       DISCONNECT_FROM_TERMINAL_EQUIPMENT_MUTATION,
-      mutationParams
+      mutationParams,
     )
     .toPromise();
 };

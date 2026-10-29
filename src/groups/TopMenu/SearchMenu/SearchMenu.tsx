@@ -40,7 +40,7 @@ function SearchMenu() {
 
   const keyPressResultList = (
     e: KeyboardEvent<HTMLElement>,
-    searchResult: SearchResult
+    searchResult: SearchResult,
   ) => {
     if (e.key === "Enter") {
       selectSearchResult(searchResult);
@@ -53,7 +53,7 @@ function SearchMenu() {
         setTimeout(() => {
           searchInputElement.current?.setSelectionRange(
             searchInputElement.current.value.length ?? 0,
-            searchInputElement.current.value.length ?? 0
+            searchInputElement.current.value.length ?? 0,
           );
         }, 1);
       } else {
@@ -64,7 +64,7 @@ function SearchMenu() {
 
   const keyPressSearchInput = (
     e: KeyboardEvent<HTMLInputElement>,
-    searchItems: SearchResult[]
+    searchItems: SearchResult[],
   ) => {
     if (searchItems.length === 0) return;
     if (e.key === "Enter") {
@@ -74,7 +74,7 @@ function SearchMenu() {
       setTimeout(() => {
         searchInputElement.current?.setSelectionRange(
           searchInputElement.current.value.length ?? 0,
-          searchInputElement.current.value.length ?? 0
+          searchInputElement.current.value.length ?? 0,
         );
       }, 1);
     } else if (e.key === "ArrowDown") {

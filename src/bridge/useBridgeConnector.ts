@@ -45,7 +45,7 @@ function useBridgeConnector() {
 
       send(message);
     },
-    [auth.user?.profile.preferred_username]
+    [auth.user?.profile.preferred_username],
   );
 
   const highlightFeatures = useCallback(
@@ -56,7 +56,7 @@ function useBridgeConnector() {
         maxY: number;
         minX: number;
         minY: number;
-      } | null
+      } | null,
     ) => {
       const message = {
         eventType: "HighlightFeatures",
@@ -68,7 +68,7 @@ function useBridgeConnector() {
 
       send(message);
     },
-    [auth.user?.profile.preferred_username]
+    [auth.user?.profile.preferred_username],
   );
 
   const selectRouteSegments = useCallback(
@@ -81,7 +81,7 @@ function useBridgeConnector() {
 
       send(message);
     },
-    [auth.user?.profile.preferred_username]
+    [auth.user?.profile.preferred_username],
   );
 
   return {

@@ -51,7 +51,7 @@ function useUserWorkContext(userName: string) {
     )
       return;
     setUserWorkContext(
-      userWorkContextQuery.data.workService.userWorkContext.currentWorkTask
+      userWorkContextQuery.data.workService.userWorkContext.currentWorkTask,
     );
   }, [userWorkContextQuery]);
 

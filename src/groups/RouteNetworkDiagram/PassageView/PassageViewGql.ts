@@ -3,7 +3,7 @@ import { Client } from "urql";
 export const passageViewQuery = (
   client: Client,
   routeNetworkElementId: string,
-  spanEquipmentOrSegmentIds: string[]
+  spanEquipmentOrSegmentIds: string[],
 ) => {
   return client
     .query<PassageViewResponse>(PASSAGE_VIEW_QUERY, {

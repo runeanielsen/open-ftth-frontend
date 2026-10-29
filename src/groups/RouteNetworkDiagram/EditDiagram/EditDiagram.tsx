@@ -391,10 +391,7 @@ function EditDiagram({ diagramObjects, envelope }: RouteNetworkDiagramProps) {
     const parameters: AffixSpanEquipmentParams = {
       nodeContainerId: nodeContainerId,
       nodeContainerSide: nodeContainerSide as
-        | "NORTH"
-        | "WEST"
-        | "EAST"
-        | "SOUTH",
+        "NORTH" | "WEST" | "EAST" | "SOUTH",
       spanSegmentIds: spanSegmentIds,
     };
 
@@ -1040,9 +1037,7 @@ function EditDiagram({ diagramObjects, envelope }: RouteNetworkDiagramProps) {
     }
 
     const moveToRackPosition = freeRackSpace.properties?.position as
-      | string
-      | null
-      | undefined;
+      string | null | undefined;
 
     if (!moveToRackPosition) {
       throw new Error(
@@ -1051,9 +1046,7 @@ function EditDiagram({ diagramObjects, envelope }: RouteNetworkDiagramProps) {
     }
 
     const moveToRackId = freeRackSpace.properties?.rackId as
-      | string
-      | null
-      | undefined;
+      string | null | undefined;
 
     if (!moveToRackId) {
       throw new Error("Could not get rack id on free rack space.");

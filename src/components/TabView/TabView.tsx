@@ -65,7 +65,12 @@ interface TabViewProps {
   showFullScreenButton: boolean;
 }
 
-function TabView({ views, selectedId, select, showFullScreenButton }: TabViewProps) {
+function TabView({
+  views,
+  selectedId,
+  select,
+  showFullScreenButton,
+}: TabViewProps) {
   const viewToShow = views.find((x) => x.id === selectedId);
   const tabViewElement = useRef<HTMLDivElement>(null);
   const fixedFitClassName = "fixed-fit-container";

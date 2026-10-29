@@ -1,5 +1,5 @@
 import React from "react";
-import { createRoot } from 'react-dom/client';
+import { createRoot } from "react-dom/client";
 import { AuthProvider } from "react-oidc-context";
 import App from "./App";
 import Config from "./config";
@@ -20,16 +20,21 @@ const oidcConfig = {
 // This is used to clear the history after the sign-in redirect.
 const onSigninCallback = (): void => {
   const url = new URL(window.location.href);
-  if (url.searchParams.has('state') && url.searchParams.has('session_state') && url.searchParams.has('iss') && url.searchParams.has('code')) {
-    url.searchParams.delete('state');
-    url.searchParams.delete('session_state');
-    url.searchParams.delete('iss');
-    url.searchParams.delete('code');
-    window.history.replaceState({}, '', url.toString());
+  if (
+    url.searchParams.has("state") &&
+    url.searchParams.has("session_state") &&
+    url.searchParams.has("iss") &&
+    url.searchParams.has("code")
+  ) {
+    url.searchParams.delete("state");
+    url.searchParams.delete("session_state");
+    url.searchParams.delete("iss");
+    url.searchParams.delete("code");
+    window.history.replaceState({}, "", url.toString());
   }
-}
+};
 
-const container = document.getElementById('root');
+const container = document.getElementById("root");
 const root = createRoot(container!);
 
 root.render(
@@ -45,5 +50,5 @@ root.render(
         </UserProvider>
       </AuthWrapperProvider>
     </AuthProvider>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

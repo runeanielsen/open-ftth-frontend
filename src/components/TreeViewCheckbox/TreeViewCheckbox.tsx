@@ -18,7 +18,7 @@ export interface TreeNode {
 function NodeSelectionRow(
   treeNode: TreeNode,
   onCheckboxClicked: (treeNode: TreeNode) => void,
-  onExpandClick: (treeNode: TreeNode) => void
+  onExpandClick: (treeNode: TreeNode) => void,
 ) {
   const hasChildNodes =
     treeNode.nodes !== null &&
@@ -32,8 +32,9 @@ function NodeSelectionRow(
     <div className="node-selection-row">
       {expandable && (
         <span
-          className={`expand-action ${hasChildNodes ? "" : "expand-action--disabled"
-            } `}
+          className={`expand-action ${
+            hasChildNodes ? "" : "expand-action--disabled"
+          } `}
           onClick={() => hasChildNodes && onExpandClick(treeNode)}
         >
           <FontAwesomeIcon
@@ -56,7 +57,7 @@ function NodeSelectionRow(
 function renderNodeTree(
   node: TreeNode,
   onCheckboxClicked: (treeNode: TreeNode) => void,
-  onExpandClick: (treeNode: TreeNode) => void
+  onExpandClick: (treeNode: TreeNode) => void,
 ) {
   const expandable = node.expanded !== null || node.expanded !== undefined;
 
@@ -71,7 +72,7 @@ function renderNodeTree(
       {NodeSelectionRow(node, onCheckboxClicked, onExpandClick)}
       {notExpanded &&
         node.nodes?.map((x) =>
-          renderNodeTree(x, onCheckboxClicked, onExpandClick)
+          renderNodeTree(x, onCheckboxClicked, onExpandClick),
         )}
     </div>
   );

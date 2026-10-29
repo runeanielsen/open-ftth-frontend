@@ -4,10 +4,9 @@ export function arrangeRackEquipmentMutation(
   client: Client,
   param: ArrangeRackEquipmentParams,
 ) {
-  return client.mutation<ArrangeRackEquipmentResponse>(
-    ARRANGE_RACK_EQUIPMENT,
-    param,
-  ).toPromise();
+  return client
+    .mutation<ArrangeRackEquipmentResponse>(ARRANGE_RACK_EQUIPMENT, param)
+    .toPromise();
 }
 
 interface ArrangeRackEquipmentResponse {

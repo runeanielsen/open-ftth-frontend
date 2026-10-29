@@ -1,10 +1,6 @@
 import { Client } from "urql";
 
-export const lookupLocation = (
-  client: Client,
-  kind: string,
-  value: string
-) => {
+export const lookupLocation = (client: Client, kind: string, value: string) => {
   return client
     .query<LookupLocationResponse>(LOOKUP_LOCATION_QUERY, {
       kind: kind,
@@ -35,7 +31,6 @@ export interface LookupLocationResponse {
     };
   };
 }
-
 
 const LOOKUP_LOCATION_QUERY = `
 query ($kind: String!, $value: String!) {

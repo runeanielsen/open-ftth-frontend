@@ -18,7 +18,7 @@ import {
 } from "./AddRackGql";
 
 function rackSpecificationToOptions(
-  rackSpecifications?: RackSpecification[]
+  rackSpecifications?: RackSpecification[],
 ): SelectOption[] {
   if (!rackSpecifications) return [];
   return rackSpecifications.map((x) => ({
@@ -73,7 +73,7 @@ function AddRack({ nodeContainerId }: AddRackProps) {
 
   const specificationOptions = useMemo(() => {
     return rackSpecificationToOptions(
-      specificationsQueryResult.data?.utilityNetwork.rackSpecifications
+      specificationsQueryResult.data?.utilityNetwork.rackSpecifications,
     );
   }, [specificationsQueryResult]);
 
@@ -102,7 +102,7 @@ function AddRack({ nodeContainerId }: AddRackProps) {
     const response = await client
       .mutation<PlaceRackInContainerResponse>(
         PLACE_RACK_IN_CONTAINER,
-        parameters
+        parameters,
       )
       .toPromise();
 
@@ -110,8 +110,8 @@ function AddRack({ nodeContainerId }: AddRackProps) {
       toast.error(
         t(
           response.data?.nodeContainer.placeRackInNodeContainer.errorCode ??
-            "ERROR"
-        )
+            "ERROR",
+        ),
       );
     }
   };

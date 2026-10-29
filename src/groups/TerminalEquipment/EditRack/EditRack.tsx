@@ -15,7 +15,7 @@ import {
 } from "./EditRackGql";
 
 function rackSpecificationToOptions(
-  rackSpecifications: RackSpecification[]
+  rackSpecifications: RackSpecification[],
 ): SelectOption[] {
   return rackSpecifications.map((x) => ({
     text: x.name,

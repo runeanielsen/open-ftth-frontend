@@ -6,7 +6,7 @@ export function getConnectivityFaceConnections(
     faceType,
     routeNodeId,
     spanOrTerminalEquipmentId,
-  }: ConnectivityFaceConnectionsParams
+  }: ConnectivityFaceConnectionsParams,
 ) {
   return client
     .query<ConnectivityFaceConnectionsResponse>(
@@ -15,7 +15,7 @@ export function getConnectivityFaceConnections(
         faceType: faceType,
         routeNodeId,
         spanOrTerminalEquipmentId,
-      } as ConnectivityFaceConnectionsParams
+      } as ConnectivityFaceConnectionsParams,
     )
     .toPromise();
 }
@@ -30,7 +30,7 @@ export function getConnectivityFaces(client: Client, routeNodeId: string) {
 
 export function connectToTerminalEquipment(
   client: Client,
-  { routeNodeId, connects }: ConnectToTerminalEquipmentParams
+  { routeNodeId, connects }: ConnectToTerminalEquipmentParams,
 ) {
   return client
     .mutation<ConnectToTerminalEquipmentResponse>(
@@ -38,14 +38,14 @@ export function connectToTerminalEquipment(
       {
         routeNodeId,
         connects,
-      } as ConnectToTerminalEquipmentParams
+      } as ConnectToTerminalEquipmentParams,
     )
     .toPromise();
 }
 
 export function connectTerminals(
   client: Client,
-  params: ConnectTerminalsParams
+  params: ConnectTerminalsParams,
 ) {
   return client
     .mutation<ConnectTerminalsResponse>(CONNECT_TERMINALS_MUTATION, params)

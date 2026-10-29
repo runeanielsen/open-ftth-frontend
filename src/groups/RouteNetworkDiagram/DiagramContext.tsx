@@ -41,14 +41,14 @@ const DiagramProvider = ({ children }: DiagramProviderProps) => {
   const [map, setMap] = useState<Map | null>(null);
   const [enabledTracePan, setEnabledTracePan] = useState<boolean>(() => {
     return JSON.parse(
-      localStorage.getItem(LOCAL_STORAGE_ENABLE_TRACE_PAN) ?? "true"
+      localStorage.getItem(LOCAL_STORAGE_ENABLE_TRACE_PAN) ?? "true",
     );
   });
 
   useEffect(() => {
     localStorage.setItem(
       LOCAL_STORAGE_ENABLE_TRACE_PAN,
-      JSON.stringify(enabledTracePan)
+      JSON.stringify(enabledTracePan),
     );
   }, [enabledTracePan]);
 
