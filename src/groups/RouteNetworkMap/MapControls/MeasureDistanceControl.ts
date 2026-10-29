@@ -9,7 +9,7 @@ import {
 } from "geojson";
 import { icon, library } from "@fortawesome/fontawesome-svg-core";
 import { faRuler } from "@fortawesome/free-solid-svg-icons";
-import { length } from "@turf/turf";
+import { length } from "@turf/length";
 import "./MeasureDistanceControl.scss";
 
 library.add(faRuler);
