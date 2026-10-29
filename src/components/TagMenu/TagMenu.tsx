@@ -9,12 +9,11 @@ interface Tag {
 
 interface TagMenuProps {
   tags: Tag[];
-  showMenu: boolean;
   tagUpdated: (value: string, checked: boolean) => void;
   readOnly: boolean;
 }
 
-function TagMenu({ tags, showMenu, tagUpdated, readOnly }: TagMenuProps) {
+function TagMenu({ tags, tagUpdated, readOnly }: TagMenuProps) {
   const [tagSelectMenuOpen, setTagSelectMenuOpen] = useState(false);
 
   return (

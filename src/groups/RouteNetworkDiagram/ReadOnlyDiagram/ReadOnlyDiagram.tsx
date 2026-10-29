@@ -305,7 +305,6 @@ function ReadOnlyDiagram({
                 title: t("PASSAGE_VIEW"),
                 view: (
                   <PassageView
-                    editable={false}
                     routeElementId={identifiedFeature?.id ?? ""}
                     spanEquipmentOrSegmentIds={
                       selectedFeature.properties?.refId ?? ""

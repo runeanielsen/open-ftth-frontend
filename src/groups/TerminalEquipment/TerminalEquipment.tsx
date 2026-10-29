@@ -227,7 +227,6 @@ type TerminalEquipmentTableProps = {
   showFreeLines: boolean;
   terminalEquipmentId: string;
   isRack: boolean;
-  isLineTermination: boolean;
 };
 
 function TerminalEquipmentTable({
@@ -235,7 +234,6 @@ function TerminalEquipmentTable({
   showFreeLines,
   terminalEquipmentId,
   isRack,
-  isLineTermination,
 }: TerminalEquipmentTableProps) {
   const { t } = useTranslation();
   const { state, dispatch } = useContext(TerminalEquipmentContext);
@@ -575,7 +573,6 @@ function TerminalEquipment() {
           closeCallback={() => dispatch({ type: "resetShowEditInterfaceView" })}
         >
           <EditInterface
-            routeNodeId={state.showEditInterfaceView.routeNodeId}
             terminalEquipmentId={
               state.showEditInterfaceView.terminalEquipmentId
             }
@@ -665,7 +662,6 @@ function TerminalEquipment() {
                       terminalStructures={y.terminalStructures}
                       showFreeLines={state.showFreeLines[y.id] ?? false}
                       isRack={true}
-                      isLineTermination={y.isLineTermination}
                     />
                   </TerminalEquipmentTableContainer>
                 );
@@ -687,7 +683,6 @@ function TerminalEquipment() {
                   terminalStructures={y.terminalStructures}
                   showFreeLines={state.showFreeLines[y.id] ?? false}
                   isRack={false}
-                  isLineTermination={y.isLineTermination}
                 />
               </TerminalEquipmentTableContainer>
             );

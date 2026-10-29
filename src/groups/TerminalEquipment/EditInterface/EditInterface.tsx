@@ -139,13 +139,11 @@ const initialState: State = {
 };
 
 interface EditInterfaceParams {
-  routeNodeId: string;
   terminalEquipmentId: string;
   terminalStructureId: string;
 }
 
 function EditInterface({
-  routeNodeId,
   terminalEquipmentId,
   terminalStructureId,
 }: EditInterfaceParams) {

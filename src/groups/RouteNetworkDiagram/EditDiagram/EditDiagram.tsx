@@ -1430,7 +1430,6 @@ function EditDiagram({ diagramObjects, envelope }: RouteNetworkDiagramProps) {
                   title: t("PASSAGE_VIEW"),
                   view: (
                     <PassageView
-                      editable={true}
                       routeElementId={localIdentifiedFeature?.id ?? ""}
                       spanEquipmentOrSegmentIds={
                         singleSelectedFeature.properties?.refId ?? ""

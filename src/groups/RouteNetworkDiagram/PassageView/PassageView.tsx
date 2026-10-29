@@ -15,13 +15,11 @@ interface SelectableLine extends Line {
 interface PassageViewProps {
   routeElementId: string;
   spanEquipmentOrSegmentIds: string;
-  editable: boolean;
 }
 
 function PassageView({
   routeElementId,
   spanEquipmentOrSegmentIds,
-  editable,
 }: PassageViewProps) {
   const { t } = useTranslation();
   const client = useClient();

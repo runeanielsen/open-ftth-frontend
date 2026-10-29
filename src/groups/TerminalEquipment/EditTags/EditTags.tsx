@@ -243,7 +243,6 @@ function EditTags({
                       tagUpdated(x.terminalOrSpanId, value, checked)
                     }
                     tags={createTagOptions(new Set(x.tags), availableTags)}
-                    showMenu={true}
                     readOnly={readOnly}
                   />
                 </div>
