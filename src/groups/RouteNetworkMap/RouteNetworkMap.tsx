@@ -27,7 +27,6 @@ import SaveImgControl from "./MapControls/SaveImgControl";
 import SelectControl from "./MapControls/SelectControl";
 import PlaceCableControl from "./MapControls/PlaceCableControl";
 import ClearSelectionControl from "./MapControls/ClearSelectionControl";
-import { v4 as uuidv4 } from "uuid";
 import { OverlayContext } from "../../contexts/OverlayContext";
 import ModalContainer from "../../components/ModalContainer";
 import PlaceSpanEquipmentPage from "../../pages/PlaceSpanEquipmentPage";
@@ -36,7 +35,9 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 setWorkerUrl(workerUrl);
 
 const GetMaplibreStyle = async (): Promise<StyleSpecification> => {
-  const maplibre = await fetch(`./maplibre.json?${uuidv4()}`);
+  // Always revalidates with the server, so changes apply on next load,
+  // while an unchanged file is not downloaded again.
+  const maplibre = await fetch("./maplibre.json", { cache: "no-cache" });
   const json = await maplibre.json();
   return json as StyleSpecification;
 };
