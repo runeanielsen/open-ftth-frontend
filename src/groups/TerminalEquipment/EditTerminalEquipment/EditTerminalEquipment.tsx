@@ -79,7 +79,7 @@ function manufacturerToOptions(
   refs: string[],
 ): SelectOption[] {
   return specs
-    .filter((x) => refs.findIndex((y) => y === x.id))
+    .filter((x) => refs.includes(x.id))
     .map((x) => ({ text: x.name, value: x.id, key: x.id }));
 }
 
