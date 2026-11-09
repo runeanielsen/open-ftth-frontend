@@ -21,4 +21,3 @@ yarn-error.log*
 # Temporary env files
 /public/config-env.js
 .log
-.eslintcache
