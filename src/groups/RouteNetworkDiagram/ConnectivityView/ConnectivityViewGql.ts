@@ -31,8 +31,6 @@ export const spanEquipmentConnectivityViewQuery = (
 
 export interface Hop {
   level: number;
-  isSplitter: boolean;
-  isTraceSource: boolean;
   node: string;
   equipment: string;
   terminalStructure: string;
@@ -99,8 +97,6 @@ $terminalOrSpanEquipmentId: ID!) {
       }
       hops {
         level
-        isSplitter
-        isTraceSource
         node
         equipment
         terminalStructure

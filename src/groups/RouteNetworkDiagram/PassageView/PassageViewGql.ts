@@ -14,7 +14,6 @@ export const passageViewQuery = (
 };
 
 export interface Line {
-  spanSegmentId: string;
   from: string;
   to: string;
   conduitId: string;
@@ -27,8 +26,6 @@ export interface Line {
 }
 
 interface SpanEquipment {
-  id: string;
-  category: string;
   specName: string;
   name: string;
   info: string;
@@ -61,13 +58,10 @@ $spanEquipmentOrSegmentIds: [ID!]!
       spanEquipmentOrSegmentIds: $spanEquipmentOrSegmentIds
     ) {
       spanEquipments {
-        id
-        category
         specName
         name
         info
         lines {
-          spanSegmentId
           from
           to
           conduitId

@@ -16,7 +16,6 @@ export interface Envelope {
 
 export interface Diagram {
   refId?: string;
-  refClass?: string;
   style: string;
   label?: string;
   drawingOrder: number;
@@ -43,7 +42,6 @@ query ($routeNetworkElementId: ID!) {
       }
       diagramObjects {
         refId
-        refClass
         geometry {
           type
           coordinates
@@ -81,7 +79,6 @@ subscription ($routeNetworkElementId: ID!) {
     }
     diagramObjects {
       refId
-      refClass
       geometry {
         type
         coordinates

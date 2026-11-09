@@ -49,7 +49,6 @@ export interface ParentNodeStructure {
 type FaceKind = "SpliceSide" | "PatchSide" | "IngoingSide" | "OutgoingSide";
 
 export interface Line {
-  connectorSymbol: string;
   a: {
     terminal: {
       id: string;
@@ -136,7 +135,6 @@ $terminalEquipmentOrRackId: ID!) {
           info
           isInterfaceModule
           lines {
-            connectorSymbol
             a {
               terminal {
                 id
@@ -202,7 +200,6 @@ subscription ($routeNodeId: ID!, $terminalEquipmentOrRackId: ID!) {
         info
         isInterfaceModule
         lines {
-          connectorSymbol
           a {
             terminal {
               id
@@ -232,8 +229,6 @@ subscription ($routeNodeId: ID!, $terminalEquipmentOrRackId: ID!) {
 
 export interface Hop {
   level: number;
-  isSplitter: boolean;
-  isTraceSource: boolean;
   node: string;
   equipment: string;
   terminalStructure: string;
@@ -300,8 +295,6 @@ $terminalOrSpanEquipmentId: ID!) {
       }
       hops {
         level
-        isSplitter
-        isTraceSource
         node
         equipment
         terminalStructure

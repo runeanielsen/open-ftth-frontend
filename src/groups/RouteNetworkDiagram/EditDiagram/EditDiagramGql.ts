@@ -7,7 +7,6 @@ export interface Envelope {
 
 export interface Diagram {
   refId?: string;
-  refClass?: string;
   style: string;
   label?: string;
   geometry: Geometry;

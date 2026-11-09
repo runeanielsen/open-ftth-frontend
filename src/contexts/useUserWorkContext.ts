@@ -6,11 +6,7 @@ query ($userName: String!) {
   workService {
     userWorkContext(userName: $userName) {
       currentWorkTask {
-        id
-        type
-        status
         name
-        subtaskName
         number
       }
     }
@@ -18,11 +14,7 @@ query ($userName: String!) {
 }`;
 
 export type UserWorkTask = {
-  id: string;
-  type: string;
   name?: string;
-  status?: string;
-  subtaskName: string;
   number: string;
 };
 

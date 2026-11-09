@@ -181,8 +181,6 @@ type AccessAddress = {
   id: string;
   roadName: string;
   houseNumber: string;
-  townName: string;
-  postDistrict: string;
   unitAddresses: UnitAddress[];
 };
 
@@ -206,8 +204,6 @@ query($spanEquipmentOrSegmentId: ID!) {
         id
         roadName
         houseNumber
-        townName
-        postDistrict
         unitAddresses {
           id
           floorName
