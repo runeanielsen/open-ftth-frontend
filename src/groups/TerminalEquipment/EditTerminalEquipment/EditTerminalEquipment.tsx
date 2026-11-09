@@ -70,7 +70,8 @@ function specificationToOptions(
   return specs
     .filter((x) => x.isRackEquipment === isRackEquipment)
     .filter((x) => x.category === category)
-    .map((x) => ({ text: x.name, value: x.id, key: x.id }));
+    .map((x) => ({ text: x.name, value: x.id, key: x.id }))
+    .sort((x, y) => (x.text > y.text ? 1 : -1));
 }
 
 function manufacturerToOptions(
@@ -302,7 +303,7 @@ function EditTerminalEquipment({
       state.terminalEquipmentSpecifications,
       state.categoryName,
       state.terminalEquipment.specification.isRackEquipment,
-    ).sort((x, y) => (x.text > y.text ? 1 : -1));
+    );
   }, [
     state.terminalEquipmentSpecifications,
     state.categoryName,
@@ -394,16 +395,30 @@ function EditTerminalEquipment({
     }
   }, [state.accessAddressId, unitAddressOptions]);
 
-  useEffect(() => {
-    if (!state.categoryName) {
+  const selectCategory = (categoryName: string) => {
+    if (
+      categoryName === state.categoryName ||
+      !state.terminalEquipment ||
+      !state.terminalEquipmentSpecifications
+    )
       return;
+
+    // Only pick the first specification when the user changes category,
+    // otherwise the equipment's current specification would be overwritten.
+    const firstSpecification = specificationToOptions(
+      state.terminalEquipmentSpecifications,
+      categoryName,
+      state.terminalEquipment.specification.isRackEquipment,
+    )[0];
+
+    dispatch({ type: "setCategoryName", name: categoryName });
+    if (firstSpecification) {
+      dispatch({
+        type: "setSpecificationId",
+        id: firstSpecification.value as string,
+      });
     }
-
-    const specificationId =
-      specificationOptions.length > 0 ? specificationOptions[0].key : null;
-
-    dispatch({ type: "setSpecificationId", id: specificationId as string });
-  }, [specificationOptions]);
+  };
 
   const executeUpdateTerminalEquipment = () => {
     if (state.terminalEquipment?.id && state.specificationId) {
@@ -478,9 +493,7 @@ function EditTerminalEquipment({
         <div className="full-row">
           <LabelContainer text={`${t("CATEGORY")}:`}>
             <SelectMenu
-              onSelected={(x) =>
-                dispatch({ type: "setCategoryName", name: x as string })
-              }
+              onSelected={(x) => selectCategory(x as string)}
               options={categoryOptions}
               selected={state.categoryName}
             />
