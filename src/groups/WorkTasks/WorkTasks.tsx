@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useReducer, useContext } from "react";
+import { useEffect, useMemo, useReducer, useContext, useState } from "react";
 import { useClient } from "urql";
 import { useTranslation } from "react-i18next";
 import { UserContext } from "../../contexts/UserContext";
 import LabelContainer from "../../components/LabelContainer";
 import SelectMenu, { SelectOption } from "../../components/SelectMenu";
 import DefaultButton from "../../components/DefaultButton";
+import Loading from "../../components/Loading";
 import SelectListView, { BodyItem } from "../../components/SelectListView";
 import useBridgeConnector from "../../bridge/useBridgeConnector";
 import { toast } from "react-toastify";
@@ -173,16 +174,19 @@ function WorkTasks() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const { reloadUserWorkTask, userName } = useContext(UserContext);
   const { panToCoordinate } = useBridgeConnector();
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    getWorksTasks(client).then((x) => {
-      const workTasks = x.data?.workService.workTasksWithProjectInformation;
-      if (workTasks) {
-        dispatch({ type: "setWorkTasks", workTasks: workTasks });
-      } else {
-        console.error("Could not load work tasks.");
-      }
-    });
+    getWorksTasks(client)
+      .then((x) => {
+        const workTasks = x.data?.workService.workTasksWithProjectInformation;
+        if (workTasks) {
+          dispatch({ type: "setWorkTasks", workTasks: workTasks });
+        } else {
+          console.error("Could not load work tasks.");
+        }
+      })
+      .finally(() => setIsLoading(false));
   }, [client, dispatch]);
 
   const projectSelectOptions = useMemo(() => {
@@ -320,6 +324,10 @@ function WorkTasks() {
     panToCoordinate(state.selectedWorkTask.geometry.coordinates);
     toast.success(t("COMPLETED"));
   };
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <div className="work-tasks">
