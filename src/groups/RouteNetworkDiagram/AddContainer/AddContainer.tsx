@@ -288,12 +288,7 @@ function AddContainer() {
         <DefaultButton
           innerText={t("Place container")}
           onClick={() => placeNodeContainer()}
-          disabled={
-            !selectedManufacturer === undefined ||
-            !selectedNodeContainerSpecification
-              ? true
-              : false
-          }
+          disabled={!selectedNodeContainerSpecification ? true : false}
         />
       </div>
     </div>

@@ -362,7 +362,6 @@ function PlaceSpanEquipmentPage() {
           onClick={() => placeSpanEquipment()}
           disabled={
             selectedColorMarking === undefined ||
-            !selectedManufacturer === undefined ||
             !selectedSpanEquipmentSpecification
               ? true
               : false

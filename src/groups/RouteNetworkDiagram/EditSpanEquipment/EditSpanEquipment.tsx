@@ -551,7 +551,6 @@ function EditSpanEquipment({
           onClick={() => update()}
           disabled={
             selectedColorMarking === undefined ||
-            !selectedManufacturer === undefined ||
             !selectedSpanEquipmentSpecification
               ? true
               : false
