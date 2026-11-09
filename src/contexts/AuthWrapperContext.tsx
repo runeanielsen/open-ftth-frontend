@@ -8,7 +8,7 @@ import {
 } from "react";
 import { Client, subscriptionExchange, Provider, fetchExchange } from "urql";
 import { createClient as createWSClient } from "graphql-ws";
-import { useAuth } from "react-oidc-context";
+import { hasAuthParams, useAuth } from "react-oidc-context";
 import Config from "../config";
 import { authExchange } from "@urql/exchange-auth";
 
@@ -103,16 +103,49 @@ const AuthWrapperProvider = ({ children }: AuthWrapperProviderProps) => {
     return client;
   }, [userLoaded]);
 
+  // Redirect from an effect guarded by a ref, because redirecting during render
+  // runs twice under StrictMode and the second redirect aborts the first one.
+  const hasTriedSignin = useRef(false);
+
+  // If the user presses back on the Keycloak login page, the browser can
+  // restore this page from its back/forward cache with the redirect already
+  // marked as tried, leaving a blank page. Allow the redirect again.
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        hasTriedSignin.current = false;
+      }
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
+  useEffect(() => {
+    if (auth.isAuthenticated) {
+      // Allow a new redirect if the user later gets signed out.
+      hasTriedSignin.current = false;
+    } else if (
+      !hasAuthParams() &&
+      !auth.activeNavigator &&
+      !auth.isLoading &&
+      !auth.error &&
+      !hasTriedSignin.current
+    ) {
+      hasTriedSignin.current = true;
+      // Navigates the browser to the Keycloak login page. The promise is
+      // intentionally not awaited (effects cannot be async, and the page is
+      // leaving anyway). Errors are not lost: react-oidc-context catches them
+      // and exposes them through auth.error, which is rendered below.
+      void auth.signinRedirect();
+    }
+  }, [auth]);
+
   if (auth.isLoading) {
     return <></>;
   }
 
   if (auth.error) {
     return <div>Failed to authorize the user: {auth.error.message}</div>;
-  }
-
-  if (!auth.isAuthenticated) {
-    auth.signinRedirect();
   }
 
   if (client === null) {
