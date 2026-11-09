@@ -19,7 +19,7 @@ function FeatureInformation() {
       pause: !identifiedFeature?.id,
     });
 
-  if (routeNetworkElementResponse.fetching) <></>;
+  if (routeNetworkElementResponse.fetching) return <></>;
 
   const routeElement =
     routeNetworkElementResponse.data?.routeNetwork.routeElement;
