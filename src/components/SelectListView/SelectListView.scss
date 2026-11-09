@@ -69,6 +69,9 @@
 
       .select-list-view-body-row {
         border-bottom: 1px solid colors.$border-color;
+        // Skips layout and paint for rows outside the view, for large lists.
+        content-visibility: auto;
+        contain-intrinsic-size: auto 35px;
 
         &:hover {
           cursor: pointer;
