@@ -403,19 +403,25 @@ function EditTerminalEquipment({
     )
       return;
 
-    // Only pick the first specification when the user changes category,
-    // otherwise the equipment's current specification would be overwritten.
-    const firstSpecification = specificationToOptions(
-      state.terminalEquipmentSpecifications,
-      categoryName,
-      state.terminalEquipment.specification.isRackEquipment,
-    )[0];
+    // Only pick a specification when the user changes category, otherwise
+    // the equipment's current specification would be overwritten.
+    // Switching back to the equipment's own category restores its current
+    // specification, any other category defaults to its first specification.
+    const currentSpecification = state.terminalEquipment.specification;
+    const specificationId =
+      categoryName === currentSpecification.category
+        ? currentSpecification.id
+        : specificationToOptions(
+            state.terminalEquipmentSpecifications,
+            categoryName,
+            currentSpecification.isRackEquipment,
+          )[0]?.value;
 
     dispatch({ type: "setCategoryName", name: categoryName });
-    if (firstSpecification) {
+    if (specificationId) {
       dispatch({
         type: "setSpecificationId",
-        id: firstSpecification.value as string,
+        id: specificationId as string,
       });
     }
   };
