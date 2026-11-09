@@ -264,10 +264,10 @@ function EstablishCustomerConnection({
     ) {
       toast.success(t("Span equipment placed"));
     } else {
-      toast.error(
-        response.data?.spanEquipment.placeSpanEquipmentInRouteNetwork
-          .errorMesssage,
-      );
+      const result =
+        response.data?.spanEquipment.placeSpanEquipmentInRouteNetwork;
+      toast.error(t(result?.errorCode ?? "ERROR"));
+      console.error(result?.errorMessage ?? response.error);
     }
   };
 
