@@ -62,6 +62,8 @@ const reroute = async (
     .toPromise();
 
   if (result.data?.spanEquipment.move.isSuccess) {
+    // successCallback is intentionally not called here, so the modal stays
+    // open after a successful move, since the customer might do multiple moves.
     toast.success(t("SUCCESS_MOVED"));
   } else {
     toast.error(t(result.data?.spanEquipment.move.errorCode ?? "ERROR"));
