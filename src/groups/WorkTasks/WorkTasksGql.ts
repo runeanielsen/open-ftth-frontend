@@ -19,7 +19,7 @@ export interface WorkTask {
   type: string;
   status: string;
   name: string | null;
-  subtask: string | null;
+  subtaskName: string | null;
   owner: string | null;
   areaId: string | null;
   createdDate: string;
@@ -60,12 +60,8 @@ query {
   workService {
     workTasksWithProjectInformation {
       workTaskId
-      projectId
       projectNumber
       projectName
-      projectOwner
-      projectType
-      projectStatus
       number
       createdDate
       name
@@ -75,7 +71,6 @@ query {
       owner
       installationId
       areaId
-      unitAddressId
       geometry {
         type
         coordinates

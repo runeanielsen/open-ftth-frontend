@@ -68,7 +68,7 @@ function mapWorkTasksBodyItems(workTasks: WorkTask[]): BodyItem[] {
           { id: "TYPE", value: x.type ?? "" },
           { id: "STATUS", value: x.status ?? "" },
           { id: "NAME", value: x.name ?? "" },
-          { id: "SUBTASK", value: x.subtask ?? "" },
+          { id: "SUBTASK", value: x.subtaskName ?? "" },
           { id: "AREA_ID", value: x.areaId ?? "" },
           { id: "OWNER", value: x.owner ?? "" },
           { id: "CREATED_DATE", value: x.createdDate ?? "" },
