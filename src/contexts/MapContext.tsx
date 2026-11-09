@@ -36,7 +36,7 @@ type MapContextType = {
   selectedSegmentIds: string[];
   setSelectedSegmentIds: (selectedSegments: string[]) => void;
   appendSegmentSelection: (selectedSegment: string) => void;
-  removeLastSelectedSegmentId: () => void;
+  clearSelection: () => void;
   identifiedFeature: IdentifiedFeature | null;
   setIdentifiedFeature: (identifiedNetworkElement: IdentifiedFeature) => void;
   trace: Trace;
@@ -117,8 +117,8 @@ const MapContext = createContext<MapContextType>({
   appendSegmentSelection: () => {
     console.warn("no provider set for addSelectedSegmentId");
   },
-  removeLastSelectedSegmentId: () => {
-    console.warn("no provider set for removeLastSelectedSegmentId");
+  clearSelection: () => {
+    console.warn("no provider set for clearSelection");
   },
 });
 

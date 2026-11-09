@@ -4,7 +4,6 @@ import {
   MapGeoJSONFeature,
   PointLike,
   NavigationControl,
-  MapDataEvent,
   MapMouseEvent,
   setWorkerUrl,
 } from "maplibre-gl";
@@ -230,7 +229,7 @@ function clickHiglight(
   callback: (feature: MapGeoJSONFeature) => void,
   editMode: boolean,
 ) {
-  return (e: MapMouseEvent & MapDataEvent) => {
+  return (e: MapMouseEvent) => {
     const bbox: [PointLike, PointLike] = [
       [e.point.x, e.point.y],
       [e.point.x, e.point.y],

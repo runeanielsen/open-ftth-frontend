@@ -54,7 +54,7 @@ type Action =
     }
   | { type: "setPosition"; position: number }
   | { type: "setNumberOfStructures"; numberOfStructures: number }
-  | { type: "setName"; setName: string | null };
+  | { type: "setName"; name: string | null };
 
 const initialState: State = {
   category: null,

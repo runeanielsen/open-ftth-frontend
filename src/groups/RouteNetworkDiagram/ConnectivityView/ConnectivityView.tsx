@@ -31,7 +31,8 @@ function ConnectivityViewRow({
 }: ConnectivityViewRowProps) {
   const { dispatch, state } = useContext(ConnectivityViewContext);
 
-  const hasTags = line.a?.tags?.length > 0 || line.z?.tags?.length > 0;
+  const hasTags =
+    (line.a?.tags?.length ?? 0) > 0 || (line.z?.tags?.length ?? 0) > 0;
 
   return (
     <>

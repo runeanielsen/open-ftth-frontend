@@ -14,7 +14,8 @@ function TerminalLineFree({
   const { t } = useTranslation();
 
   const hasTags =
-    line.a?.terminal.tags?.length > 0 || line.z?.terminal.tags?.length > 0;
+    (line.a?.terminal.tags?.length ?? 0) > 0 ||
+    (line.z?.terminal.tags?.length ?? 0) > 0;
 
   return (
     <div

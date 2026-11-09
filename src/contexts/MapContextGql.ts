@@ -4,12 +4,12 @@ export function shortestPathBetweenSegments(
   client: Client,
   fromSegmentId: string,
   toSegmentId: string,
-): ShortestPathBetweenNodesResponse {
+) {
   return client
     .query<ShortestPathBetweenNodesResponse>(SHORTEST_PATH_BETWEEN_NODE_QUERY, {
       fromSegmentId,
       toSegmentId,
-    } as ConnectivityFaceConnectionsParams)
+    })
     .toPromise();
 }
 
