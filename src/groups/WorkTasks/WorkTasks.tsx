@@ -302,7 +302,13 @@ function WorkTasks() {
       userName: userName,
       workTaskId: state.selectedWorkTask.workTaskId,
     })
-      .then(() => {
+      .then((result) => {
+        if (result.error) {
+          toast.error(t("ERROR"));
+          console.error(result.error);
+          return;
+        }
+
         toast.success(t("SELECTED"));
         reloadUserWorkTask();
       })
