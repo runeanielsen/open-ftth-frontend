@@ -130,7 +130,7 @@ function EditRack({ routeNodeId, rackId }: EditRackProps) {
         if (updateResponse?.isSuccess) {
           toast.success(t("UPDATED"));
         } else {
-          console.error(updateResponse?.erorrMessage);
+          console.error(updateResponse?.errorMessage);
           toast.error(t(updateResponse?.errorCode ?? "ERROR"));
         }
       })

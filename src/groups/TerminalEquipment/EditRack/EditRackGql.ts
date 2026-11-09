@@ -74,7 +74,7 @@ interface UpdateRackResponse {
     updateRackProperties: {
       isSuccess: boolean;
       errorCode: string;
-      erorrMessage: string;
+      errorMessage: string;
     };
   };
 }
