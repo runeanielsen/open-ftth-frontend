@@ -29,6 +29,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "typecheck": "tsc",
     "format": "prettier . --write",
     "format:check": "prettier . --check"
   },
@@ -58,7 +59,7 @@
     "globals": "^17.13.0",
     "prettier": "3.9.10",
     "sass": "^1.106.1",
-    "typescript": "^5.9.3",
+    "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.5"
   },
