@@ -59,7 +59,7 @@ function renderNodeTree(
   onCheckboxClicked: (treeNode: TreeNode) => void,
   onExpandClick: (treeNode: TreeNode) => void,
 ) {
-  const expandable = node.expanded !== null || node.expanded !== undefined;
+  const expandable = node.expanded !== null && node.expanded !== undefined;
 
   const notExpanded =
     node.expanded === null || node.expanded === undefined || node.expanded;
