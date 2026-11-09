@@ -130,7 +130,7 @@ export interface Line {
     tags: string | null;
   };
   z: {
-    connectedto: string;
+    connectedTo: string;
     end: string;
     tags: string | null;
   };

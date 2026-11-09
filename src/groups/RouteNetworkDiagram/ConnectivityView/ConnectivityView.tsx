@@ -71,7 +71,7 @@ function ConnectivityViewRow({
           {ColorCodedElement(line.name, t)}
         </div>
         <div className="connectivity-view-row-item">
-          <p>{line.z.connectedto}</p>
+          <p>{line.z.connectedTo}</p>
         </div>
         <div className="connectivity-view-row-item">
           <p>{line.z.end}</p>
