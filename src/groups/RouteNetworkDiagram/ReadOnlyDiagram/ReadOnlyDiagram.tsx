@@ -93,6 +93,11 @@ function ReadOnlyDiagram({
     );
   }, [enableHoverHighlight]);
 
+  // Reset the selection when switching to another route network element.
+  useEffect(() => {
+    setSelectedFeature(null);
+  }, [identifiedFeature?.id]);
+
   // Trace
   useEffect(() => {
     if (!selectedFeature) {

@@ -1,6 +1,12 @@
 .diagram-wrapper {
   animation: fadein 0.1s;
 
+  // The previous diagram is still shown while the next one loads,
+  // so we prevent interacting with it in the meantime.
+  &--loading {
+    pointer-events: none;
+  }
+
   @keyframes fadein {
     0% {
       opacity: 0;

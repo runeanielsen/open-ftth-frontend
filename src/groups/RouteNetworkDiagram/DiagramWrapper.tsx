@@ -128,6 +128,7 @@ function DiagramWrapper({ editable }: DiagramWrapperProps) {
 
   useEffect(() => {
     if (!identifiedFeature?.id || !client) return;
+    let cancelled = false;
     setLoading(true);
 
     client
@@ -136,11 +137,14 @@ function DiagramWrapper({ editable }: DiagramWrapperProps) {
       })
       .toPromise()
       .then((r) => {
+        // A newer diagram has been requested, so this result is stale.
+        if (cancelled) return;
         if (r.data?.schematic?.buildDiagram) {
           const { diagramObjects, envelope } = r.data.schematic.buildDiagram;
           setDiagramObjects(diagramObjects);
           setEnvelope(envelope);
         } else {
+          setDiagramObjects([]);
           // if none is found we reset the identified feature to avoid issues.
           setIdentifiedFeature({
             id: null,
@@ -154,6 +158,10 @@ function DiagramWrapper({ editable }: DiagramWrapperProps) {
         }
         setLoading(false);
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [identifiedFeature?.id, client, t, setIdentifiedFeature, navigate]);
 
   useEffect(() => {
@@ -166,11 +174,17 @@ function DiagramWrapper({ editable }: DiagramWrapperProps) {
     setEnvelope({ ...envelope });
   }, [diagramSubscriptionResult]);
 
-  if (loading) return <Loading />;
+  // Only show the spinner on the initial load, afterwards the previous diagram
+  // is kept on screen until the new one is ready to avoid the UI blinking.
+  if (loading && diagramObjects.length === 0) return <Loading />;
   if (!identifiedFeature?.id) return <></>;
 
   return (
-    <div className="diagram-wrapper">
+    <div
+      className={
+        loading ? "diagram-wrapper diagram-wrapper--loading" : "diagram-wrapper"
+      }
+    >
       {editable && (
         <EditDiagram diagramObjects={diagramObjects} envelope={envelope} />
       )}

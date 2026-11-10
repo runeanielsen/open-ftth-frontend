@@ -19,7 +19,10 @@ function FeatureInformation() {
       pause: !identifiedFeature?.id,
     });
 
-  if (routeNetworkElementResponse.fetching) return <></>;
+  // The previous data is kept while fetching, so we only render nothing on
+  // the initial load, this avoids the layout jumping when switching element.
+  if (routeNetworkElementResponse.fetching && !routeNetworkElementResponse.data)
+    return <></>;
 
   const routeElement =
     routeNetworkElementResponse.data?.routeNetwork.routeElement;
