@@ -54,11 +54,13 @@ interface Diagram {
 type RouteSegmentDiagramProps = {
   diagramObjects: Diagram[];
   envelope: Envelope;
+  loading: boolean;
 };
 
 function ReadOnlyDiagram({
   diagramObjects,
   envelope,
+  loading,
 }: RouteSegmentDiagramProps) {
   const { setTrace, identifiedFeature } = useContext(MapContext);
   const { t } = useTranslation();
@@ -221,6 +223,7 @@ function ReadOnlyDiagram({
         onSelectFeature={onSelectedFeature}
         routeElementId={identifiedFeature?.id ?? ""}
         schematicHighlight={enableHoverHighlight}
+        loading={loading}
       />
       {selectedFeature?.source === "NodeContainer" && (
         <NodeContainerDetails

@@ -8,7 +8,13 @@ import {
   setWorkerUrl,
 } from "maplibre-gl";
 import { DiagramContext } from "../DiagramContext";
-import { useContext, useEffect, useLayoutEffect, useRef } from "react";
+import {
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   createFeature,
   createSource,
@@ -53,6 +59,7 @@ type SchematicDiagramProps = {
   editMode: boolean;
   routeElementId: string;
   schematicHighlight: boolean;
+  loading: boolean;
 };
 
 interface SchematicPosition {
@@ -213,6 +220,24 @@ function diagramPixelRatio() {
   return Math.max(window.devicePixelRatio, 2);
 }
 
+// Copies what is currently drawn on the map to the snapshot canvas.
+// Returns true if a snapshot was taken.
+function captureSnapshot(map: Map, snapshot: HTMLCanvasElement | null) {
+  const canvas = map.getCanvas();
+  if (!snapshot || canvas.width === 0 || canvas.height === 0) return false;
+
+  // Redraw synchronously so the WebGL drawing buffer is valid when copied.
+  map.redraw();
+  snapshot.width = canvas.width;
+  snapshot.height = canvas.height;
+  // Fixed to the size at capture time, so the snapshot is never stretched if
+  // the diagram size changes before the next diagram has rendered.
+  snapshot.style.width = `${canvas.clientWidth}px`;
+  snapshot.style.height = `${canvas.clientHeight}px`;
+  snapshot.getContext("2d")?.drawImage(canvas, 0, 0);
+  return true;
+}
+
 function resizeHandler(map: Map) {
   setTimeout(() => {
     // The window might have been moved to a screen with another pixel ratio.
@@ -285,9 +310,15 @@ function SchematicDiagram({
   editMode,
   routeElementId,
   schematicHighlight,
+  loading,
 }: SchematicDiagramProps) {
   const { map, setMap, reRender } = useContext(DiagramContext);
   const position = useRef<SchematicPosition | null>(null);
+  // The previous diagram is shown as a snapshot until the new one has
+  // fully rendered, so the diagram is never shown half drawn.
+  const snapshotRef = useRef<HTMLCanvasElement>(null);
+  const hasSnapshot = useRef(false);
+  const [rendering, setRendering] = useState(false);
 
   useEffect(() => {
     position.current = null;
@@ -308,10 +339,12 @@ function SchematicDiagram({
       center: [0.014, 0.014],
       dragRotate: false,
       doubleClickZoom: false,
-      fadeDuration: 0,
       pixelRatio: diagramPixelRatio(),
       // Smooths the edges of lines and outlines, they look jagged without it.
       canvasContextAttributes: { antialias: true },
+      // Labels are shown at once instead of fading in, otherwise the map is
+      // not idle until the fade is done which delays showing the new diagram.
+      fadeDuration: 0,
     });
 
     newMap.touchZoomRotate.disableRotation();
@@ -331,8 +364,12 @@ function SchematicDiagram({
   }, [map, setMap, diagramObjects]);
 
   useLayoutEffect(() => {
-    if (diagramObjects.length === 0) return;
-    if (!map) return;
+    if (diagramObjects.length === 0 || !map) {
+      // Nothing will be rendered, so the snapshot should not be kept around.
+      hasSnapshot.current = false;
+      setRendering(false);
+      return;
+    }
 
     loadDiagram(map, diagramObjects);
     const hasInnerConduit = diagramObjects.find((x) =>
@@ -440,7 +477,32 @@ function SchematicDiagram({
     const resizeCallbackHandler = () => resizeHandler(map);
     window.addEventListener("resize", resizeCallbackHandler);
 
+    // Keep showing the snapshot of the previous diagram until the map is idle,
+    // meaning everything including labels has been rendered.
+    let snapshotTimeout: ReturnType<typeof setTimeout> | undefined;
+    const hideSnapshot = () => {
+      clearTimeout(snapshotTimeout);
+      hasSnapshot.current = false;
+      setRendering(false);
+    };
+
+    if (hasSnapshot.current) {
+      setRendering(true);
+      map.once("idle", hideSnapshot);
+      // Fallback in case the idle event never fires.
+      snapshotTimeout = setTimeout(hideSnapshot, 1000);
+    }
+
     return () => {
+      map.off("idle", hideSnapshot);
+      clearTimeout(snapshotTimeout);
+
+      // If the previous snapshot is still shown, the current diagram might not
+      // be fully rendered yet, so we keep the old snapshot instead.
+      if (!hasSnapshot.current) {
+        hasSnapshot.current = captureSnapshot(map, snapshotRef.current);
+      }
+
       const layers = map.getStyle().layers;
       if (layers) {
         layers.forEach((x) => {
@@ -497,16 +559,20 @@ function SchematicDiagram({
 
   return (
     <div
-      className={
-        editMode
-          ? "schematic-diagram"
-          : "schematic-diagram schematic-diagram--read-only"
-      }
+      className={[
+        "schematic-diagram",
+        !editMode && "schematic-diagram--read-only",
+        (loading || rendering) && "schematic-diagram--loading",
+        rendering && "schematic-diagram--rendering",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <div
         id="schematic-diagram-container"
         className="schematic-diagram-container"
       ></div>
+      <canvas ref={snapshotRef} className="schematic-diagram-snapshot" />
     </div>
   );
 }

@@ -186,10 +186,18 @@ function DiagramWrapper({ editable }: DiagramWrapperProps) {
       }
     >
       {editable && (
-        <EditDiagram diagramObjects={diagramObjects} envelope={envelope} />
+        <EditDiagram
+          diagramObjects={diagramObjects}
+          envelope={envelope}
+          loading={loading}
+        />
       )}
       {!editable && (
-        <ReadOnlyDiagram diagramObjects={diagramObjects} envelope={envelope} />
+        <ReadOnlyDiagram
+          diagramObjects={diagramObjects}
+          envelope={envelope}
+          loading={loading}
+        />
       )}
     </div>
   );

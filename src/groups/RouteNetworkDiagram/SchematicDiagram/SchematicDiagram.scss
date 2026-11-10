@@ -1,6 +1,9 @@
 .schematic-diagram {
   height: calc(var(--app-height) - 173px);
   width: 100%;
+  position: relative;
+  // The snapshot keeps its captured size, so it might be larger than the diagram.
+  overflow: hidden;
 
   &.schematic-diagram--read-only {
     border-bottom: 1px solid #e3e3e3;
@@ -11,5 +14,43 @@
     width: 100%;
     height: 100%;
     position: relative;
+  }
+
+  // Snapshot of the previous diagram, shown on top while the next one renders.
+  // It is placed below the map controls, since they have a higher z-index.
+  .schematic-diagram-snapshot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: white;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .maplibregl-canvas,
+  .schematic-diagram-snapshot {
+    transition: opacity 0.15s ease;
+  }
+
+  &.schematic-diagram--rendering {
+    .maplibregl-canvas {
+      visibility: hidden;
+    }
+
+    .schematic-diagram-snapshot {
+      visibility: visible;
+    }
+  }
+
+  // Dims the previous diagram while the next one loads, the delay makes sure
+  // fast loads never dim, so the diagram does not flash.
+  // Only the canvas is dimmed, dimming the container would create a new
+  // stacking context and put the map controls below the snapshot.
+  &.schematic-diagram--loading {
+    .maplibregl-canvas,
+    .schematic-diagram-snapshot {
+      opacity: 0.5;
+      transition: opacity 0.2s ease 0.15s;
+    }
   }
 }

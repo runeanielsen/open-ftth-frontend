@@ -99,6 +99,7 @@ const LOCAL_STORAGE_ENABLE_HOVER_HIGHLIGHT = "enabled_hover_highlight";
 type RouteNetworkDiagramProps = {
   diagramObjects: Diagram[];
   envelope: Envelope;
+  loading: boolean;
 };
 
 function isTraceable(f: MapGeoJSONFeature): boolean {
@@ -274,7 +275,11 @@ function showModalsReducer(
   }
 }
 
-function EditDiagram({ diagramObjects, envelope }: RouteNetworkDiagramProps) {
+function EditDiagram({
+  diagramObjects,
+  envelope,
+  loading,
+}: RouteNetworkDiagramProps) {
   const client = useClient();
   const { t } = useTranslation();
   const { showElement } = useContext(OverlayContext);
@@ -1331,6 +1336,7 @@ function EditDiagram({ diagramObjects, envelope }: RouteNetworkDiagramProps) {
         editMode={editMode}
         routeElementId={localIdentifiedFeature.id}
         schematicHighlight={enableHoverHighlight}
+        loading={loading}
       />
       {!editMode && singleSelectedFeature?.source === "NodeContainer" && (
         <NodeContainerDetails
