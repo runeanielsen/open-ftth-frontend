@@ -207,8 +207,18 @@ function hoverPointer(
   };
 }
 
+// The diagram is rendered at least at twice the resolution and scaled down by
+// the browser, so the edges and text are smooth on normal-density screens.
+function diagramPixelRatio() {
+  return Math.max(window.devicePixelRatio, 2);
+}
+
 function resizeHandler(map: Map) {
   setTimeout(() => {
+    // The window might have been moved to a screen with another pixel ratio.
+    if (map.getPixelRatio() !== diagramPixelRatio()) {
+      map.setPixelRatio(diagramPixelRatio());
+    }
     map.resize();
   }, 1);
 }
@@ -298,6 +308,10 @@ function SchematicDiagram({
       center: [0.014, 0.014],
       dragRotate: false,
       doubleClickZoom: false,
+      fadeDuration: 0,
+      pixelRatio: diagramPixelRatio(),
+      // Smooths the edges of lines and outlines, they look jagged without it.
+      canvasContextAttributes: { antialias: true },
     });
 
     newMap.touchZoomRotate.disableRotation();
