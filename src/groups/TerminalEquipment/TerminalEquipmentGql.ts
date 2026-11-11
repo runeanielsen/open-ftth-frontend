@@ -192,7 +192,7 @@ subscription ($routeNodeId: ID!, $terminalEquipmentOrRackId: ID!) {
       category
       specName
       isLineTermination
-      terminalStructuresIsNameable  
+      terminalStructuresIsNameable
       terminalStructures {
         id
         name
@@ -204,6 +204,7 @@ subscription ($routeNodeId: ID!, $terminalEquipmentOrRackId: ID!) {
             terminal {
               id
               name
+              tags
             }
             connectedTo
             end
@@ -214,6 +215,7 @@ subscription ($routeNodeId: ID!, $terminalEquipmentOrRackId: ID!) {
             terminal {
               id
               name
+              tags
             }
             connectedTo
             end
