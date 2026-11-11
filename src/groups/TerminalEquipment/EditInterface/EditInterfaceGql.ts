@@ -79,6 +79,7 @@ interface EditInterfaceParams {
     interfaceType: string | null;
     slotNumber: number | null;
     subSlotNumber: number | null;
+    portNumber: number | null;
     circuitName: string | null;
   } | null;
 }
