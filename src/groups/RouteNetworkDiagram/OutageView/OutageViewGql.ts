@@ -146,7 +146,7 @@ interface SendTroubleTicketResponse {
     sendTroubleTicket: {
       errorCode?: string;
       isSuccess: boolean;
-      errorMesssage?: string;
+      errorMessage?: string;
     };
   };
 }

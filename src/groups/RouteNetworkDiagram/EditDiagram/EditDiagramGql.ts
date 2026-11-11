@@ -29,7 +29,7 @@ export interface AffixSpanEquipmentResponse {
     affixSpanEquipmentToNodeContainer: {
       errorCode?: string;
       isSuccess: boolean;
-      errorMesssage?: string;
+      errorMessage?: string;
     };
   };
 }

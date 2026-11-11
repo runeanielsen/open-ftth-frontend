@@ -56,7 +56,7 @@ export interface PlaceNodeContainerResponse {
     placeNodeContainerInRouteNetwork: {
       errorCode?: string;
       isSuccess: boolean;
-      errorMesssage?: string;
+      errorMessage?: string;
     };
   };
 }

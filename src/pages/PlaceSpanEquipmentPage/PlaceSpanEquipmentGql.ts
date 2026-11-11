@@ -58,7 +58,7 @@ export interface PlaceSpanEquipmentResponse {
     placeSpanEquipmentInRouteNetwork: {
       errorCode?: string;
       isSuccess: boolean;
-      errorMesssage?: string;
+      errorMessage?: string;
     };
   };
 }
