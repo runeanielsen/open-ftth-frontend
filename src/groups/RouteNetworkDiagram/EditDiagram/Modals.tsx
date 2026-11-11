@@ -92,7 +92,7 @@ export function addTerminalEquipmentModal(
     }
 
     const position = freeRackSpace.properties?.position;
-    if (!rackId) {
+    if (!position) {
       throw Error(`Could not get the position on free rack space.`);
     }
 
