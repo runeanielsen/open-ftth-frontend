@@ -30,8 +30,7 @@
     "preview": "vite preview",
     "typecheck": "tsc",
     "format": "prettier . --write",
-    "format:check": "prettier . --check",
-    "update:minor": "npm update --save"
+    "format:check": "prettier . --check"
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
