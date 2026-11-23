@@ -71,12 +71,15 @@ function TabView({
   select,
   showFullScreenButton,
 }: TabViewProps) {
-  const viewToShow = views.find((x) => x.id === selectedId);
+  // The selected id might not exist in the current views, for example when the
+  // selected tab was kept from another element that has different tabs,
+  // in that case we fall back to the first view.
+  const viewToShow = views.find((x) => x.id === selectedId) ?? views[0];
   const tabViewElement = useRef<HTMLDivElement>(null);
   const fixedFitClassName = "fixed-fit-container";
   const [isFullScreen, setIsFullScreen] = useState<boolean>(false);
 
-  if (!viewToShow) throw Error(`Could not find view with id ${selectedId}`);
+  if (!viewToShow) throw Error("Could not find any views to show");
 
   const toggleFullscreen = () => {
     if (isFullScreen) {
@@ -93,7 +96,7 @@ function TabView({
       <div className="tab-view-container">
         <TabViewHeader
           views={views}
-          selectedId={selectedId}
+          selectedId={viewToShow.id}
           select={select}
           showFullscreenButton={showFullScreenButton}
           toggleFullscreen={toggleFullscreen}
