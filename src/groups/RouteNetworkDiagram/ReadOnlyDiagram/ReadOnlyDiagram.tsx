@@ -208,7 +208,8 @@ function ReadOnlyDiagram({
           icon={HighlightSvg}
           title={t("TOGGLE_HOVER_HIGHLIGHT")}
         />
-        {identifiedFeature?.type === "RouteSegment" && (
+        {(identifiedFeature?.type === "RouteSegment" ||
+          identifiedFeature?.type === "RouteNode") && (
           <ActionButton
             icon={OutageSvg}
             action={() => setShowOutageView(true)}
