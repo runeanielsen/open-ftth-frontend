@@ -391,7 +391,10 @@ function EditDiagram({
     else if (nodeContainerSide.includes("West")) nodeContainerSide = "WEST";
     else if (nodeContainerSide.includes("East")) nodeContainerSide = "EAST";
     else if (nodeContainerSide.includes("South")) nodeContainerSide = "SOUTH";
-    else toast.error(`${nodeContainerSide} is not valid`);
+    else {
+      toast.error(`${nodeContainerSide} is not valid`);
+      return;
+    }
 
     const parameters: AffixSpanEquipmentParams = {
       nodeContainerId: nodeContainerId,
