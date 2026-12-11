@@ -207,19 +207,16 @@ const MapProvider = ({ children }: MapProviderProps) => {
   );
 
   useEffect(() => {
-    if (isLoading) {
+    if (clickedSegments.start === null) {
       return;
     }
 
-    if (clickedSegments.start === null && clickedSegments.end === null) {
-      return;
-    }
-
-    if (clickedSegments.start !== null && clickedSegments.end === null) {
+    if (clickedSegments.end === null) {
       setSelectedSegmentsx([clickedSegments.start]);
       return;
     }
 
+    let cancelled = false;
     setIsLoading(true);
 
     shortestPathBetweenSegments(
@@ -228,6 +225,8 @@ const MapProvider = ({ children }: MapProviderProps) => {
       clickedSegments.end,
     )
       .then((data) => {
+        // A newer click has happened, so this result is stale.
+        if (cancelled) return;
         if (data.data?.routeNetwork?.shortestPathBetweenSegments) {
           setSelectedSegmentsx(
             data.data.routeNetwork.shortestPathBetweenSegments,
@@ -235,9 +234,14 @@ const MapProvider = ({ children }: MapProviderProps) => {
         }
       })
       .finally(() => {
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       });
-  }, [clickedSegments, client, setSelectedSegmentsx, setIsLoading]);
+
+    return () => {
+      cancelled = true;
+      setIsLoading(false);
+    };
+  }, [clickedSegments, client, setSelectedSegmentsx]);
 
   return (
     <MapContext.Provider
