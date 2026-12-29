@@ -61,6 +61,10 @@ export function getLayer(name: string): LayerSpecification {
         id: "FiberCable",
         source: "FiberCable",
         type: "line",
+        layout: {
+          "line-join": "round",
+          "line-cap": "round",
+        },
         paint: {
           "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0, 22, 20],
           "line-color": [
@@ -97,8 +101,8 @@ export function getLayer(name: string): LayerSpecification {
         source: "NodeContainer",
         type: "fill",
         paint: {
-          "fill-color": "#e1e1e1",
-          "fill-outline-color": "black",
+          "fill-color": "#eceff1",
+          "fill-outline-color": "#555",
         },
       } as FillLayerSpecification;
     case "Rack":
@@ -108,7 +112,7 @@ export function getLayer(name: string): LayerSpecification {
         type: "fill",
         paint: {
           "fill-color": "white",
-          "fill-outline-color": "black",
+          "fill-outline-color": "#555",
         },
       } as FillLayerSpecification;
     case "FreeRackSpace":
@@ -117,8 +121,8 @@ export function getLayer(name: string): LayerSpecification {
         source: "FreeRackSpace",
         type: "fill",
         paint: {
-          "fill-color": "#ccf1cc",
-          "fill-outline-color": "black",
+          "fill-color": "#dcf5dc",
+          "fill-outline-color": "#555",
         },
       } as FillLayerSpecification;
     case "OuterConduitOrange":
@@ -239,7 +243,7 @@ export function getLayer(name: string): LayerSpecification {
         type: "fill",
         paint: {
           "fill-color": "#f4f6f8",
-          "fill-outline-color": "black",
+          "fill-outline-color": "#555",
         },
       } as FillLayerSpecification;
     case "WestTerminalLabel":
@@ -248,12 +252,14 @@ export function getLayer(name: string): LayerSpecification {
         source: "WestTerminalLabel",
         type: "symbol",
         paint: {
-          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#444444"],
+          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#333333"],
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": true,
           "text-size": 14,
-          "text-font": ["Open Sans Bold"],
+          "text-font": ["Open Sans Semibold"],
           "text-field": ["get", "label"],
           "text-anchor": "right",
           "text-justify": "right",
@@ -267,12 +273,14 @@ export function getLayer(name: string): LayerSpecification {
         source: "EastTerminalLabel",
         type: "symbol",
         paint: {
-          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#444444"],
+          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#333333"],
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": true,
           "text-size": 14,
-          "text-font": ["Open Sans Bold"],
+          "text-font": ["Open Sans Semibold"],
           "text-field": ["get", "label"],
           "text-anchor": "left",
           "text-justify": "left",
@@ -286,12 +294,14 @@ export function getLayer(name: string): LayerSpecification {
         source: "SouthTerminalLabel",
         type: "symbol",
         paint: {
-          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#444444"],
+          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#333333"],
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": true,
           "text-size": 14,
-          "text-font": ["Open Sans Bold"],
+          "text-font": ["Open Sans Semibold"],
           "text-field": ["get", "label"],
           "text-anchor": "right",
           "text-justify": "right",
@@ -306,12 +316,14 @@ export function getLayer(name: string): LayerSpecification {
         source: "NorthTerminalLabel",
         type: "symbol",
         paint: {
-          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#444444"],
+          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#333333"],
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": true,
           "text-size": 14,
-          "text-font": ["Open Sans Bold"],
+          "text-font": ["Open Sans Semibold"],
           "text-field": ["get", "label"],
           "text-anchor": "left",
           "text-justify": "left",
@@ -326,12 +338,14 @@ export function getLayer(name: string): LayerSpecification {
         source: "SpanEquipmentLabel",
         type: "symbol",
         paint: {
-          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#444444"],
+          "text-color": ["case", ["has", "Tags"], "#C41E3A", "#333333"],
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": true,
           "text-size": 14,
-          "text-font": ["Open Sans Bold"],
+          "text-font": ["Open Sans Semibold"],
           "text-field": ["get", "label"],
           "text-anchor": "left",
           "text-justify": "left",
@@ -346,7 +360,9 @@ export function getLayer(name: string): LayerSpecification {
         source: "NodeContainerLabel",
         type: "symbol",
         paint: {
-          "text-color": "#444",
+          "text-color": "#333",
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": true,
@@ -366,7 +382,9 @@ export function getLayer(name: string): LayerSpecification {
         source: "RackLabel",
         type: "symbol",
         paint: {
-          "text-color": "#444",
+          "text-color": "#333",
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": true,
@@ -386,12 +404,14 @@ export function getLayer(name: string): LayerSpecification {
         source: "RackUnitLabel",
         type: "symbol",
         paint: {
-          "text-color": "#444",
+          "text-color": "#333",
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": false,
           "text-size": 14,
-          "text-font": ["Open Sans Bold"],
+          "text-font": ["Open Sans Semibold"],
           "text-field": ["get", "label"],
           "text-anchor": "right",
           "text-justify": "right",
@@ -406,12 +426,14 @@ export function getLayer(name: string): LayerSpecification {
         type: "symbol",
         minzoom: 12,
         paint: {
-          "text-color": "#444",
+          "text-color": "#333",
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": false,
           "text-size": 14,
-          "text-font": ["Open Sans Bold"],
+          "text-font": ["Open Sans Semibold"],
           "text-field": ["get", "label"],
           "text-anchor": "center",
           "text-justify": "center",
@@ -426,12 +448,14 @@ export function getLayer(name: string): LayerSpecification {
         type: "symbol",
         minzoom: 13,
         paint: {
-          "text-color": "#444",
+          "text-color": "#333",
+          "text-halo-color": "white",
+          "text-halo-width": 1,
         },
         layout: {
           "text-allow-overlap": false,
           "text-size": 12,
-          "text-font": ["Open Sans Bold"],
+          "text-font": ["Open Sans Semibold"],
           "text-field": ["get", "label"],
           "text-anchor": "center",
           "text-justify": "center",
@@ -649,6 +673,10 @@ export const fiberCableUnderLayer: LineLayerSpecification = {
   id: "FiberCableUnderLayer",
   source: "FiberCable",
   type: "line",
+  layout: {
+    "line-join": "round",
+    "line-cap": "round",
+  },
   paint: {
     "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0, 20, 5],
     "line-color": colorMap.BLACK,
