@@ -135,7 +135,7 @@ function OutageView({
       if (outageView) {
         setNode(convertToTreeNodes(outageView, t));
       } else {
-        console.error(outageView);
+        console.error("Missing outage view.", reponse);
         throw Error("Missing outage view.");
       }
     });
@@ -151,7 +151,7 @@ function OutageView({
       if (troubleTickets) {
         setWorkTasks(troubleTickets);
       } else {
-        console.error(response);
+        console.error("Missing trouble tickets.", response);
         throw Error("Missing trouble tickets.");
       }
     });

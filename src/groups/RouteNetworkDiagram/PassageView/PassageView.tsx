@@ -41,6 +41,7 @@ function PassageView({
           if (view) {
             setPassageView(view);
           } else {
+            console.error("Could not load SpanEquipmentPassageView", response);
             throw Error("Could not load SpanEquipmentPassageView");
           }
         }

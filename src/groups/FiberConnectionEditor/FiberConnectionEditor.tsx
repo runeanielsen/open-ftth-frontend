@@ -287,6 +287,7 @@ function FiberConnectionEditor({
       if (connecitivyFaceConnections) {
         setConnectivityFaces(connecitivyFaceConnections);
       } else {
+        console.error("Could not load connectivity faces data", response);
         throw Error("Could not load connectivity faces data");
       }
     });
@@ -311,6 +312,10 @@ function FiberConnectionEditor({
       if (faceConnections) {
         setFromConnectivityFaceConnections(faceConnections);
       } else {
+        console.error(
+          `Could not load face connections on id '${fromEquipmentId}'`,
+          response,
+        );
         throw Error(
           `Could not load face connections on id '${fromEquipmentId}'`,
         );
@@ -343,6 +348,10 @@ function FiberConnectionEditor({
       if (faceConnections) {
         setToConnectivityFaceConnections(faceConnections);
       } else {
+        console.error(
+          `Could not load face connections on id '${toEquipmentId}'`,
+          response,
+        );
         throw Error(`Could not load face connections on id '${toEquipmentId}'`);
       }
     });

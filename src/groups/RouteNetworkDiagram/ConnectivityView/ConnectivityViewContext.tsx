@@ -209,6 +209,10 @@ function ConnectivityViewProvider({
       if (view) {
         dispatch({ type: "setSpanEquipmentConnectivityView", view: view });
       } else {
+        console.error(
+          "Could not load SpanEquipmentConnectivity view.",
+          response,
+        );
         throw Error("Could not load SpanEquipmentConnectivity view.");
       }
     });
@@ -228,6 +232,7 @@ function ConnectivityViewProvider({
             params: { id: x[0], view: view },
           });
         } else {
+          console.error("Could not load connectivity trace view.", response);
           throw Error("Could not load connectivity trace view.");
         }
       });
