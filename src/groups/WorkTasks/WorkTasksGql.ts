@@ -1,7 +1,14 @@
 import { Client } from "urql";
 
 export function getWorksTasks(client: Client) {
-  return client.query<WorkTasksResponse>(QUERY_WORK_TASKS, {}).toPromise();
+  // Always fetch from the network, so changes like 'modifiedBy' are shown after picking a work task.
+  return client
+    .query<WorkTasksResponse>(
+      QUERY_WORK_TASKS,
+      {},
+      { requestPolicy: "network-only" },
+    )
+    .toPromise();
 }
 
 export function setCurrentWorkTaskToUser(

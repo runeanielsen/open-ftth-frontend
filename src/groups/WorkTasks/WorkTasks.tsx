@@ -177,6 +177,7 @@ interface State {
 
 type Action =
   | { type: "setWorkTasks"; workTasks: WorkTask[] }
+  | { type: "refreshWorkTasks"; workTasks: WorkTask[] }
   | { type: "setProjectNumberFilter"; projectNumber: string }
   | { type: "setWorkTaskTypeFilter"; workTaskType: string }
   | { type: "setWorkTaskStatusFilter"; workTaskStatus: string }
@@ -196,6 +197,16 @@ function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "setWorkTasks":
       return { ...initialState, workTasks: action.workTasks };
+    case "refreshWorkTasks":
+      // Keeps the filters and the selection, but uses the updated work task.
+      return {
+        ...state,
+        workTasks: action.workTasks,
+        selectedWorkTask:
+          action.workTasks.find(
+            (x) => x.number === state.selectedWorkTask?.number,
+          ) ?? null,
+      };
     case "setProjectNumberFilter":
       return { ...state, projectNumberFilter: action.projectNumber };
     case "setWorkTaskTypeFilter":
@@ -218,6 +229,7 @@ function WorkTasks() {
   const { reloadUserWorkTask, userName } = useContext(UserContext);
   const { panToCoordinate } = useBridgeConnector();
   const [isLoading, setIsLoading] = useState(true);
+  const [isReloading, setIsReloading] = useState(false);
 
   useEffect(() => {
     getWorksTasks(client)
@@ -343,23 +355,34 @@ function WorkTasks() {
       return;
     }
 
+    setIsReloading(true);
     setCurrentWorkTaskToUser(client, {
       userName: userName,
       workTaskId: state.selectedWorkTask.workTaskId,
     })
-      .then((result) => {
+      .then(async (result) => {
         if (result.error) {
           toast.error(t("ERROR"));
           console.error(result.error);
           return;
         }
 
-        toast.success(t("SELECTED"));
+        // Reloads to show the updated values, ex. 'modifiedBy'.
+        const x = await getWorksTasks(client);
+        const workTasks = x.data?.workService.workTasksWithProjectInformation;
+        if (workTasks) {
+          dispatch({ type: "refreshWorkTasks", workTasks: workTasks });
+        } else {
+          console.error("Could not reload work tasks.");
+        }
+
         reloadUserWorkTask();
+        toast.success(t("SELECTED"));
       })
       .catch(() => {
         toast.error(t("ERROR"));
-      });
+      })
+      .finally(() => setIsReloading(false));
   };
 
   const zoomToCoordinate = () => {
@@ -435,7 +458,8 @@ function WorkTasks() {
           />
         </LabelContainer>
       </div>
-      <div className="full-row">
+      <div className="full-row work-tasks-table">
+        {isReloading && <Loading />}
         <SelectListView
           headerItems={[
             t("PROJECT_NUMBER"),
@@ -463,7 +487,7 @@ function WorkTasks() {
         <DefaultButton
           innerText={t("PICK_WORK_TASK")}
           onClick={() => executeSetCurrentWorkTaskToUser()}
-          disabled={!state.selectedWorkTask}
+          disabled={!state.selectedWorkTask || isReloading}
         />
         <DefaultButton
           innerText={t("ZOOM_TO")}

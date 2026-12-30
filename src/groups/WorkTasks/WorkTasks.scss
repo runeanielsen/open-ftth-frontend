@@ -12,6 +12,20 @@
 }
 
 .work-tasks {
+  // Shows the spinner on top of the table while it reloads, without removing the table.
+  .work-tasks-table {
+    position: relative;
+
+    .loading,
+    .spinner {
+      position: absolute;
+    }
+
+    .loading {
+      background-color: rgba(255, 255, 255, 0.6);
+    }
+  }
+
   // The table is wider than most screens, scroll it sideways instead of squeezing the columns.
   .select-list-view {
     overflow-x: auto;
