@@ -47,7 +47,6 @@ export interface NodeContainerSpecification {
 export interface Manufacturer {
   id: string;
   name: string;
-  description: string;
   deprecated: boolean;
 }
 
@@ -65,7 +64,6 @@ query {
     manufacturers {
       id
       name
-      description
       deprecated
     }
   }

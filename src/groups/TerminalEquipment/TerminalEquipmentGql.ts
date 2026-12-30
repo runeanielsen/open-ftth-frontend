@@ -239,7 +239,6 @@ export interface Hop {
   totalLength: number;
   routeSegmentIds: string[];
   routeSegmentGeometries: string[];
-  hopSeqNo: number;
   tags: string | null;
   terminalEquipmentId: string | null;
   terminalId: string | null;
@@ -305,7 +304,6 @@ $terminalOrSpanEquipmentId: ID!) {
         totalLength
         routeSegmentIds
         routeSegmentGeometries
-        hopSeqNo
         tags
         terminalEquipmentId
         terminalId

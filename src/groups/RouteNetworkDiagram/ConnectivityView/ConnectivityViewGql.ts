@@ -134,7 +134,6 @@ export interface Line {
 
 export interface SpanEquipment {
   id: string;
-  category: string;
   specName: string;
   name: string;
   info: string;
@@ -169,7 +168,6 @@ $spanEquipmentOrSegmentIds: [ID!]!
     ) {
       spanEquipments {
         id
-        category
         specName
         name
         info

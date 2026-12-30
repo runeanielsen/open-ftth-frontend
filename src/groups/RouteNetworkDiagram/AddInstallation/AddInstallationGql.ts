@@ -36,7 +36,6 @@ export interface Installation {
   installationId: string;
   displayAddress: string;
   additionalAddressInformation: string;
-  distance: number;
 }
 
 interface NearestUndocumentedInstallationsResponse {
@@ -61,7 +60,6 @@ query($routeNodeId: ID!, $maxHits: Int!, $searchRadiusMeter: Int!) {
         installationId
         displayAddress
         additionalAddressInformation
-        distance
     }
   }
 }

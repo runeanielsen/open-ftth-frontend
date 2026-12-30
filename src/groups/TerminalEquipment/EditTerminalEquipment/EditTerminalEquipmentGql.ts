@@ -41,14 +41,6 @@ export function queryNearestAccessAddresses(
     .toPromise();
 }
 
-export function queryRacks(client: Client, routeNodeId: string) {
-  return client
-    .query<QueryRacksResponse>(QUERY_RACKS, {
-      routeNodeId: routeNodeId,
-    } as QueryRacksParams)
-    .toPromise();
-}
-
 export function updateTerminalEquipment(
   client: Client,
   params: MutationUpdateTerminalEquipmentParams,
@@ -64,11 +56,6 @@ export function updateTerminalEquipment(
 export interface TerminalEquipment {
   id: string;
   name: string;
-  description?: string;
-  subrackPlacementInfo?: {
-    rackId: string;
-    startUnitPosition: number;
-  };
   specification: {
     category: string;
     id: string;
@@ -101,11 +88,6 @@ query ($terminalEquipmentOrTerminalId: ID!) {
     terminalEquipment(terminalEquipmentOrTerminalId: $terminalEquipmentOrTerminalId) {
       id
       name
-      description
-      subrackPlacementInfo {
-        rackId
-        startUnitPosition
-      }
       specification {
         category
         id
@@ -148,7 +130,6 @@ export interface TerminalEquipmentSpecification {
 export interface Manufacturer {
   id: string;
   name: string;
-  description: string;
   deprecated: boolean;
 }
 
@@ -160,14 +141,12 @@ query {
       name
       category
       isRackEquipment
-      description
       manufacturerRefs
       isAddressable
     },
     manufacturers {
       id
       name
-      description
       deprecated
     }
   }
@@ -221,34 +200,6 @@ query($routeNodeId: ID!) {
     }
   }
 }`;
-
-export interface Rack {
-  id: string;
-  name: string;
-}
-
-interface QueryRacksResponse {
-  utilityNetwork: {
-    racks: Rack[];
-  };
-}
-
-interface QueryRacksParams {
-  routeNodeId: string;
-}
-
-const QUERY_RACKS = `
-query (
-  $routeNodeId: ID!
-) {
-  utilityNetwork {
-    racks(routeNodeId: $routeNodeId) {
-      id
-      name
-    }
-  }
-}
-`;
 
 interface MutationUpdateTerminalEquipmentResponse {
   terminalEquipment: {

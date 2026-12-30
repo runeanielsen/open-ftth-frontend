@@ -80,7 +80,6 @@ export type SpanEquipmentSpecification = {
   id: string;
   category: string;
   name: string;
-  description: string;
   deprecated: boolean;
 };
 
@@ -97,7 +96,6 @@ query {
       id
       category
       name
-      description
       deprecated
     }
   }

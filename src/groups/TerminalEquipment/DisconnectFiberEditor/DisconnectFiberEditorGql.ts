@@ -42,7 +42,6 @@ export interface Line {
   terminalStructureName: string;
   terminalName: string;
   segmentId: string;
-  spanStructurePosition: number;
   spanStructureName: string;
   end: string;
 }
@@ -70,7 +69,6 @@ $terminalId: ID!
         terminalStructureName
         terminalName
         segmentId
-        spanStructurePosition
         spanStructureName
         end
       }

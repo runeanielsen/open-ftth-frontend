@@ -12,7 +12,6 @@ export interface TerminalEquipmentSpecification {
   name: string;
   category: string;
   isRackEquipment: boolean;
-  description: string;
   manufacturerRefs: string[];
   isAddressable: boolean;
 }
@@ -20,7 +19,6 @@ export interface TerminalEquipmentSpecification {
 export interface Manufacturer {
   id: string;
   name: string;
-  description: string;
   deprecated: boolean;
 }
 
@@ -36,14 +34,12 @@ query {
       name
       category
       isRackEquipment
-      description
       manufacturerRefs
       isAddressable
     },
     manufacturers {
       id
       name
-      description
       deprecated
     }
   }
