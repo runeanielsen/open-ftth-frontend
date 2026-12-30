@@ -1,0 +1,41 @@
+@use "../../../global-styles/colors";
+
+.user-menu {
+  position: relative;
+  display: flex;
+
+  .user-menu-icon {
+    &:hover {
+      cursor: pointer;
+    }
+  }
+
+  .user-menu-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 10px;
+    z-index: 1;
+    background: white;
+    border: 1px solid colors.$border-color;
+    border-radius: 4px;
+    font-size: 14px;
+    width: auto;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .user-menu-list-item {
+    padding: 10px;
+    border-bottom: 1px solid colors.$border-color;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      cursor: pointer;
+      background-color: colors.$hover-color;
+    }
+  }
+}

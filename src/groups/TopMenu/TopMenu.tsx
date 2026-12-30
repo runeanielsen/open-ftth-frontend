@@ -4,6 +4,7 @@ import { faBars, faTasks } from "@fortawesome/free-solid-svg-icons";
 import { UserContext } from "../../contexts/UserContext";
 import { OverlayContext } from "../../contexts/OverlayContext";
 import SearchMenu from "./SearchMenu";
+import UserMenu from "./UserMenu";
 import IconInformationMenu from "../../components/IconInformationMenu";
 import ModalContainer from "../../components/ModalContainer";
 import WorkTasks from "../WorkTasks";
@@ -62,6 +63,7 @@ function TopMenu({ toggleSideMenu }: TopMenuProps) {
           <SearchMenu />
         </div>
         <div className="top-menu-item top-menu-item__end">
+          <UserMenu />
           <SelectMenuSvgIcon
             selectedItemId={i18n.language}
             selectedIconClickAction={toggleSetLanguageMenuOpen}
