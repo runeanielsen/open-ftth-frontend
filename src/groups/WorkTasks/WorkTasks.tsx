@@ -5,6 +5,7 @@ import { UserContext } from "../../contexts/UserContext";
 import LabelContainer from "../../components/LabelContainer";
 import SelectMenu, { SelectOption } from "../../components/SelectMenu";
 import DefaultButton from "../../components/DefaultButton";
+import TextBox from "../../components/TextBox";
 import Loading from "../../components/Loading";
 import SelectListView, { BodyItem } from "../../components/SelectListView";
 import useBridgeConnector from "../../bridge/useBridgeConnector";
@@ -41,6 +42,27 @@ function workTaskStatusFilter(
 ): (workTask: WorkTask) => boolean {
   return (workTask: WorkTask) => {
     return workTaskStatus === "ALL" ? true : workTask.status === workTaskStatus;
+  };
+}
+
+function searchTextFilter(searchText: string): (workTask: WorkTask) => boolean {
+  const search = searchText.trim().toLowerCase();
+  return (workTask: WorkTask) => {
+    if (search === "") return true;
+    return [
+      workTask.projectNumber,
+      workTask.projectName,
+      workTask.number,
+      workTask.type,
+      workTask.status,
+      workTask.name,
+      workTask.subtaskName,
+      workTask.areaId,
+      workTask.owner,
+      workTask.createdDate,
+      workTask.installationId,
+      workTask.modifiedBy,
+    ].some((x) => x?.toLowerCase().includes(search));
   };
 }
 
@@ -149,6 +171,7 @@ interface State {
   projectNumberFilter: string;
   workTaskTypeFilter: string;
   workTaskStatusFilter: string;
+  searchText: string;
   selectedWorkTask: WorkTask | null;
 }
 
@@ -157,6 +180,7 @@ type Action =
   | { type: "setProjectNumberFilter"; projectNumber: string }
   | { type: "setWorkTaskTypeFilter"; workTaskType: string }
   | { type: "setWorkTaskStatusFilter"; workTaskStatus: string }
+  | { type: "setSearchText"; searchText: string }
   | { type: "setSelectedWorkTask"; workTask: WorkTask };
 
 const initialState: State = {
@@ -164,6 +188,7 @@ const initialState: State = {
   projectNumberFilter: "ALL",
   workTaskTypeFilter: "ALL",
   workTaskStatusFilter: Config.DEFAULT_WORK_TASK_STATUS ?? "ALL",
+  searchText: "",
   selectedWorkTask: null,
 };
 
@@ -177,6 +202,8 @@ function reducer(state: State, action: Action): State {
       return { ...state, workTaskTypeFilter: action.workTaskType };
     case "setWorkTaskStatusFilter":
       return { ...state, workTaskStatusFilter: action.workTaskStatus };
+    case "setSearchText":
+      return { ...state, searchText: action.searchText };
     case "setSelectedWorkTask":
       return { ...state, selectedWorkTask: action.workTask };
     default:
@@ -253,6 +280,7 @@ function WorkTasks() {
   }, [state.workTasks, t]);
 
   const selectBodyItems = useMemo(() => {
+    const matchesSearch = searchTextFilter(state.searchText);
     const items = filterWorkTasks(
       // The filter is applied, to not include the items that will always be added.
       // Otherwise we will get duplicates.
@@ -281,17 +309,18 @@ function WorkTasks() {
       // extraItems come first because it was requested by the customers since they use the 'alwaysAdded' a lot
       // so they should be first in the list.
       return [
-        ...mapWorkTasksBodyItems(alwaysAddedItems),
-        ...mapWorkTasksBodyItems(items),
+        ...mapWorkTasksBodyItems(alwaysAddedItems.filter(matchesSearch)),
+        ...mapWorkTasksBodyItems(items.filter(matchesSearch)),
       ];
     } else {
-      return mapWorkTasksBodyItems(items);
+      return mapWorkTasksBodyItems(items.filter(matchesSearch));
     }
   }, [
     state.workTasks,
     state.projectNumberFilter,
     state.workTaskTypeFilter,
     state.workTaskStatusFilter,
+    state.searchText,
   ]);
 
   const selectWorkTask = (workTaskNumber: string) => {
@@ -393,6 +422,12 @@ function WorkTasks() {
             }
             selected={state.workTaskStatusFilter}
             enableSearch={true}
+          />
+        </LabelContainer>
+        <LabelContainer text={t("SEARCH")}>
+          <TextBox
+            value={state.searchText}
+            setValue={(x) => dispatch({ type: "setSearchText", searchText: x })}
           />
         </LabelContainer>
       </div>
