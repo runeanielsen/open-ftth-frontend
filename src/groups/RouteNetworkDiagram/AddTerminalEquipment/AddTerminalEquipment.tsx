@@ -12,7 +12,7 @@ import {
   PlacementMethod,
   QUERY_TERMINAL_EQUIPMENT_SPECIFICATIONS,
   TerminalEquipmentSpecification,
-  SpanEquipmentSpecificationsResponse,
+  TerminalEquipmentSpecificationsResponse,
   Manufacturer,
   QUERY_RACK,
   RackResponse,
@@ -188,11 +188,10 @@ function AddTerminalEquipment({
   const { t } = useTranslation();
   const client = useClient();
 
-  const [specificationResponse] = useQuery<SpanEquipmentSpecificationsResponse>(
-    {
+  const [specificationResponse] =
+    useQuery<TerminalEquipmentSpecificationsResponse>({
       query: QUERY_TERMINAL_EQUIPMENT_SPECIFICATIONS,
-    },
-  );
+    });
 
   const [nearestAddressesResponse] = useQuery<NearestAccessAddressesResponse>({
     query: NEAREST_ACCESS_ADDRESSES_QUERY,

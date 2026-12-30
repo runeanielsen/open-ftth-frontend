@@ -20,7 +20,7 @@ export function queryTerminalEquipmentDetails(
 
 export function queryTerminalEquipmentSpecifications(client: Client) {
   return client
-    .query<SpanEquipmentSpecificationsResponse>(
+    .query<TerminalEquipmentSpecificationsResponse>(
       QUERY_TERMINAL_EQUIPMENT_SPECIFICATIONS,
       {},
     )
@@ -129,7 +129,7 @@ query ($terminalEquipmentOrTerminalId: ID!) {
 }
 `;
 
-interface SpanEquipmentSpecificationsResponse {
+interface TerminalEquipmentSpecificationsResponse {
   utilityNetwork: {
     terminalEquipmentSpecifications: TerminalEquipmentSpecification[];
     manufacturers: Manufacturer[];

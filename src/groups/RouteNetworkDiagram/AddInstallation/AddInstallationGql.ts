@@ -26,7 +26,7 @@ export function getNearestUndocumentedInstallations(
 
 export function getTerminalSpecifications(client: Client) {
   return client
-    .query<SpanEquipmentSpecificationsResponse>(
+    .query<TerminalEquipmentSpecificationsResponse>(
       QUERY_TERMINAL_EQUIPMENT_SPECIFICATIONS,
     )
     .toPromise();
@@ -67,7 +67,7 @@ query($routeNodeId: ID!, $maxHits: Int!, $searchRadiusMeter: Int!) {
 }
 `;
 
-interface SpanEquipmentSpecificationsResponse {
+interface TerminalEquipmentSpecificationsResponse {
   utilityNetwork: {
     terminalEquipmentSpecifications: TerminalEquipmentSpecification[];
   };

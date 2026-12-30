@@ -1,4 +1,4 @@
-export interface SpanEquipmentSpecificationsResponse {
+export interface TerminalEquipmentSpecificationsResponse {
   utilityNetwork: UtilityNetwork;
 }
 
