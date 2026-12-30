@@ -111,13 +111,18 @@ const loadDiagram = (map: Map, diagramObjects: Diagram[]) => {
     map.addSource(key, source);
   }
 
-  diagramObjects.forEach((x) => {
-    const layer = getLayer(x.style);
+  // Many diagram objects share the same style, so the layers are only
+  // created once per style.
+  const styles = new Set(diagramObjects.map((x) => x.style));
+  styles.forEach((style) => {
+    const layer = getLayer(style);
 
     if (!map.getLayer(layer.id)) {
       map.addLayer(layer);
     }
   });
+
+  return styles;
 };
 
 function mapFitBounds(envelope: Envelope, map: Map, zoom: number | null) {
@@ -357,36 +362,18 @@ function SchematicDiagram({
       return;
     }
 
-    loadDiagram(map, diagramObjects);
-    const hasInnerConduit = diagramObjects.find((x) =>
-      x.style.startsWith("InnerConduit"),
-    );
+    const styles = [...loadDiagram(map, diagramObjects)];
+    const hasStyle = (prefix: string) =>
+      styles.some((x) => x.startsWith(prefix));
 
-    const hasOuterConduit = diagramObjects.find((x) =>
-      x.style.startsWith("OuterConduit"),
-    );
-
-    const hasNodeContainerSide = diagramObjects.find((x) =>
-      x.style.startsWith("NodeContainerSide"),
-    );
-
-    const hasNodeContainer = diagramObjects.find((x) =>
-      x.style.startsWith("NodeContainer"),
-    );
-
-    const hasRack = diagramObjects.find((x) => x.style.startsWith("Rack"));
-
-    const hasTerminalEquipment = diagramObjects.find((x) =>
-      x.style.startsWith("TerminalEquipment"),
-    );
-
-    const hasFiberCable = diagramObjects.find((x) =>
-      x.style.startsWith("FiberCable"),
-    );
-
-    const hasFreeRackSpace = diagramObjects.find((x) =>
-      x.style.startsWith("FreeRackSpace"),
-    );
+    const hasInnerConduit = hasStyle("InnerConduit");
+    const hasOuterConduit = hasStyle("OuterConduit");
+    const hasNodeContainerSide = hasStyle("NodeContainerSide");
+    const hasNodeContainer = hasStyle("NodeContainer");
+    const hasRack = hasStyle("Rack");
+    const hasTerminalEquipment = hasStyle("TerminalEquipment");
+    const hasFiberCable = hasStyle("FiberCable");
+    const hasFreeRackSpace = hasStyle("FreeRackSpace");
 
     const interactableObject: string[] = [];
     if (hasInnerConduit) {
