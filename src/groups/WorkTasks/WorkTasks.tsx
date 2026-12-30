@@ -155,13 +155,13 @@ const WORK_TASK_COLUMN_WIDTHS = [
   "minmax(110px, 1fr)", // Project number
   "minmax(200px, 2fr)", // Project name
   "minmax(110px, 1fr)", // Work task number
-  "minmax(140px, 1fr)", // Type
+  "minmax(180px, 1fr)", // Type
   "minmax(110px, 1fr)", // Status
   "minmax(220px, 3fr)", // Name
-  "minmax(160px, 2fr)", // Subtask
+  "minmax(90px, 1fr)", // Subtask
   "minmax(90px, 1fr)", // Area id
   "minmax(130px, 1fr)", // Owner
-  "minmax(160px, 1fr)", // Created date
+  "minmax(120px, 1fr)", // Created date
   "minmax(130px, 1fr)", // Installation number
   "minmax(130px, 1fr)", // Modified by
 ].join(" ");
