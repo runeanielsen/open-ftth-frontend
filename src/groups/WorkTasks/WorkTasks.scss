@@ -1,3 +1,16 @@
+// Reserves roughly the space of the loaded table, so the modal does not open tiny
+// and the spinner is centered inside it instead of on the whole screen.
+.work-tasks-loading {
+  position: relative;
+  height: calc(100vh - 400px);
+  min-height: 300px;
+
+  .loading,
+  .spinner {
+    position: absolute;
+  }
+}
+
 .work-tasks {
   // The table is wider than most screens, scroll it sideways instead of squeezing the columns.
   .select-list-view {

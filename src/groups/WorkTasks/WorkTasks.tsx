@@ -377,7 +377,11 @@ function WorkTasks() {
   };
 
   if (isLoading) {
-    return <Loading />;
+    return (
+      <div className="work-tasks-loading">
+        <Loading />
+      </div>
+    );
   }
 
   return (

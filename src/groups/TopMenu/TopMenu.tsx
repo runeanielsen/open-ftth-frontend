@@ -2,8 +2,11 @@ import { useContext, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faTasks } from "@fortawesome/free-solid-svg-icons";
 import { UserContext } from "../../contexts/UserContext";
+import { OverlayContext } from "../../contexts/OverlayContext";
 import SearchMenu from "./SearchMenu";
 import IconInformationMenu from "../../components/IconInformationMenu";
+import ModalContainer from "../../components/ModalContainer";
+import WorkTasks from "../WorkTasks";
 import { useTranslation } from "react-i18next";
 import SelectMenuSvgIcon from "../../components/SelectMenuSvgIcons";
 import { FlagDenmarkSvg, FlagGreatBritainSvg } from "../../assets/index";
@@ -14,8 +17,21 @@ type TopMenuProps = {
 
 function TopMenu({ toggleSideMenu }: TopMenuProps) {
   const { userWorkTask } = useContext(UserContext);
+  const { showElement } = useContext(OverlayContext);
   const { t, i18n } = useTranslation();
   const [languageMenuOpen, setLanguageMenuOpen] = useState<boolean>(false);
+
+  const showWorkTasks = () => {
+    showElement(
+      <ModalContainer
+        title={t("Work tasks")}
+        closeCallback={() => showElement(null)}
+        maxWidth="1800px"
+      >
+        <WorkTasks />
+      </ModalContainer>,
+    );
+  };
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -69,7 +85,7 @@ function TopMenu({ toggleSideMenu }: TopMenuProps) {
               },
             ]}
           />
-          <IconInformationMenu icon={faTasks}>
+          <IconInformationMenu icon={faTasks} onClick={showWorkTasks}>
             <span>
               {!userWorkTask?.name
                 ? t("NO_SELECTED_WORK_TASK")
