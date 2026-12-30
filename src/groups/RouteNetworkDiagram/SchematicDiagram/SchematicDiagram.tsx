@@ -144,6 +144,19 @@ function hoverPointer(
   map: Map,
   enableHoverColor: boolean,
 ) {
+  // Only one feature can be hovered at a time, so we keep track of it
+  // instead of resetting the hover state on every feature.
+  let hovered: { source: string; id: string | number | undefined } | null =
+    null;
+
+  const clearHovered = () => {
+    // The source might have been removed when a new diagram was loaded.
+    if (hovered && map.getSource(hovered.source)) {
+      map.setFeatureState(hovered, { hovered: false });
+    }
+    hovered = null;
+  };
+
   const mouseMoveFn = (e: MapMouseEvent) => {
     const bbox: [PointLike, PointLike] = [
       [e.point.x, e.point.y],
@@ -162,45 +175,17 @@ function hoverPointer(
 
     if (!feature) return;
 
-    if (enableHoverColor) {
-      featureNames.forEach((source) => {
-        map
-          .querySourceFeatures(source, {
-            sourceLayer: source,
-          })
-          .forEach((x) => {
-            map.setFeatureState(
-              { source: source, id: x.id },
-              { hovered: false },
-            );
-          });
-      });
-
-      map.setFeatureState(
-        { source: feature.source, id: feature.id },
-        { hovered: true },
-      );
+    if (enableHoverColor && !feature.state?.hovered) {
+      clearHovered();
+      hovered = { source: feature.source, id: feature.id };
+      map.setFeatureState(hovered, { hovered: true });
     }
 
     map.getCanvas().style.cursor = "pointer";
   };
 
   const mouseLeaveFn = () => {
-    if (enableHoverColor) {
-      featureNames.forEach((source) => {
-        map
-          .querySourceFeatures(source, {
-            sourceLayer: source,
-          })
-          .forEach((x) => {
-            map.setFeatureState(
-              { source: source, id: x.id },
-              { hovered: false },
-            );
-          });
-      });
-    }
-
+    clearHovered();
     map.getCanvas().style.cursor = "";
   };
 
@@ -209,6 +194,7 @@ function hoverPointer(
 
   // Cleanup
   return () => {
+    clearHovered();
     map.off("mousemove", featureNames, mouseMoveFn);
     map.off("mouseleave", featureNames, mouseLeaveFn);
   };
