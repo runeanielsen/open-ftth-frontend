@@ -37,7 +37,7 @@ function createTagOptions(
   // Make sure no duplicate options are present.
   return [
     ...new Map(combinedOtions.map((item) => [item.text, item])).values(),
-  ].sort((x, y) => (x.text < y.text ? -1 : 0));
+  ].sort((x, y) => x.text.localeCompare(y.text));
 }
 
 interface EditTagsProps {
