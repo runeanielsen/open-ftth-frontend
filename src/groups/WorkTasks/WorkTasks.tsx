@@ -128,6 +128,22 @@ function mapWorkTaskStatus(workTasks: WorkTask[]): SelectOption[] {
   }, []);
 }
 
+// Same order as the header items, text columns get the extra space.
+const WORK_TASK_COLUMN_WIDTHS = [
+  "minmax(110px, 1fr)", // Project number
+  "minmax(200px, 2fr)", // Project name
+  "minmax(110px, 1fr)", // Work task number
+  "minmax(140px, 1fr)", // Type
+  "minmax(110px, 1fr)", // Status
+  "minmax(220px, 3fr)", // Name
+  "minmax(160px, 2fr)", // Subtask
+  "minmax(90px, 1fr)", // Area id
+  "minmax(130px, 1fr)", // Owner
+  "minmax(160px, 1fr)", // Created date
+  "minmax(130px, 1fr)", // Installation number
+  "minmax(130px, 1fr)", // Modified by
+].join(" ");
+
 interface State {
   workTasks: WorkTask[];
   projectNumberFilter: string;
@@ -400,7 +416,8 @@ function WorkTasks() {
           bodyItems={selectBodyItems}
           selectItem={(x) => selectWorkTask(x.id as string)}
           selected={state.selectedWorkTask?.number}
-          minWidth="1200px"
+          columnWidths={WORK_TASK_COLUMN_WIDTHS}
+          minWidth="1700px"
         />
       </div>
       <div className="full-row gap-default">

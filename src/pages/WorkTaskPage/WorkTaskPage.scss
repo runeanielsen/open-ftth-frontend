@@ -1,2 +1,6 @@
-.work-task-page {
+.work-task-page.page-container {
+  // The work tasks table has many columns, so allow it to be wider than the other pages.
+  max-width: 1800px;
+  // Lets the page shrink below the table width, so the table scrolls sideways instead.
+  min-width: 0;
 }

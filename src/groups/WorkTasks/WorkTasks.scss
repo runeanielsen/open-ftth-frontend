@@ -1,0 +1,13 @@
+.work-tasks {
+  // The table is wider than most screens, scroll it sideways instead of squeezing the columns.
+  .select-list-view {
+    overflow-x: auto;
+  }
+
+  .select-list-view-header-item p,
+  .select-list-view-body-item p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

@@ -16,6 +16,8 @@ type SelectListViewProps = {
   selected?: number | string;
   maxHeightBody?: string;
   minWidth?: string;
+  // Value for CSS grid-template-columns, defaults to equal width columns.
+  columnWidths?: string;
 };
 
 function SelectListView({
@@ -26,7 +28,10 @@ function SelectListView({
   selected,
   maxHeightBody,
   minWidth,
+  columnWidths,
 }: SelectListViewProps) {
+  const gridStyle = columnWidths ? { gridTemplateColumns: columnWidths } : {};
+
   return (
     <div className="select-list-view">
       {title && (
@@ -40,6 +45,7 @@ function SelectListView({
       >
         <div
           className={`select-list-view-header select-list-view-grid ${maxHeightBody ? "select-list-view-header--max-height" : ""}`}
+          style={gridStyle}
         >
           {headerItems.map((name) => (
             <div key={name} className="select-list-view-header-item">
@@ -57,6 +63,7 @@ function SelectListView({
             <div
               key={row.id}
               className="select-list-view-body-row select-list-view-grid"
+              style={gridStyle}
             >
               {row.rows.map((item, index) => (
                 <div
@@ -71,7 +78,7 @@ function SelectListView({
                   onKeyPress={() => selectItem(row)}
                   tabIndex={index}
                 >
-                  <p>{item.value}</p>
+                  <p title={item.value}>{item.value}</p>
                 </div>
               ))}
             </div>
