@@ -31,7 +31,6 @@ query {
       category
       name
       description
-      description
       deprecated
       manufacturerRefs
     },
