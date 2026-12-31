@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleUser } from "@fortawesome/free-solid-svg-icons";
+import {
+  faCircleUser,
+  faRightFromBracket,
+} from "@fortawesome/free-solid-svg-icons";
 import { useAuth } from "react-oidc-context";
 import { useTranslation } from "react-i18next";
 
@@ -31,6 +34,12 @@ function UserMenu() {
     };
   }, [menuOpen]);
 
+  const profile = auth.user?.profile;
+  const userName = profile?.preferred_username ?? "";
+  // Prefer the full name, falling back to the username.
+  const displayName = profile?.name ?? userName;
+  const secondaryName = displayName !== userName ? userName : profile?.email;
+
   const logout = () => {
     // Ends the Keycloak session and sends the user back to the app,
     // which then redirects to the login page.
@@ -54,17 +63,40 @@ function UserMenu() {
       </div>
 
       {menuOpen && (
-        <ul className="user-menu-list" role="menu">
-          <li
-            className="user-menu-list-item"
-            role="menuitem"
-            tabIndex={0}
-            onClick={logout}
-            onKeyDown={(e) => e.key === "Enter" && logout()}
-          >
-            {t("LOGOUT")}
-          </li>
-        </ul>
+        <div className="user-menu-dropdown">
+          <div className="user-menu-header">
+            <FontAwesomeIcon
+              className="user-menu-header-icon"
+              icon={faCircleUser}
+            />
+            <div className="user-menu-header-text">
+              <span className="user-menu-header-label">
+                {t("LOGGED_IN_AS")}
+              </span>
+              <span className="user-menu-header-name">{displayName}</span>
+              {secondaryName && (
+                <span className="user-menu-header-secondary">
+                  {secondaryName}
+                </span>
+              )}
+            </div>
+          </div>
+          <ul className="user-menu-list" role="menu">
+            <li
+              className="user-menu-list-item"
+              role="menuitem"
+              tabIndex={0}
+              onClick={logout}
+              onKeyDown={(e) => e.key === "Enter" && logout()}
+            >
+              <FontAwesomeIcon
+                className="user-menu-list-item-icon"
+                icon={faRightFromBracket}
+              />
+              {t("LOGOUT")}
+            </li>
+          </ul>
+        </div>
       )}
     </div>
   );
