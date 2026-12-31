@@ -61,7 +61,8 @@ function MapDiagram() {
   }, [showDiagram, identifiedFeature, selectedViewId]);
 
   useEffect(() => {
-    const desktopMinSize = 1200;
+    // Above iPad Pro landscape width (1366px / 1376px), so tablets get the mobile layout.
+    const desktopMinSize = 1400;
 
     const updateMediaSize = () => {
       if (window.innerWidth > desktopMinSize) {
