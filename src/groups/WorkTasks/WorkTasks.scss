@@ -26,6 +26,17 @@
     }
   }
 
+  // Wraps the filters and buttons onto new lines on small screens instead of overflowing the modal.
+  .label-container,
+  .default-button {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+
+  .select-menu-wrapper {
+    min-width: 0;
+  }
+
   // The table is wider than most screens, scroll it sideways instead of squeezing the columns.
   .select-list-view {
     overflow-x: auto;

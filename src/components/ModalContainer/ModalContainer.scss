@@ -60,6 +60,8 @@
 .modal-body {
   flex: 1;
   flex-basis: 100%;
+  // Lets wide content (ex. tables) scroll inside the modal instead of stretching it past the screen.
+  min-width: 0;
 }
 
 .modal-body--max-size {
